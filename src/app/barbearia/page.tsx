@@ -237,7 +237,7 @@ export default function BarbeariaPage() {
       >
         <Container maxW="container.xl" px={{ base: 4, sm: 6, md: 8 }}>
           <Flex justify="space-between" align={{ base: 'flex-start', sm: 'center' }} flexWrap="wrap" gap={2} mb={2}>
-            <Badge colorScheme="blue" px={2} py={0.5} borderRadius="md" fontSize="2xs">
+            <Badge colorScheme="purple" px={2} py={0.5} borderRadius="md" fontSize="2xs">
               Agendamento Online
             </Badge>
             <Link href="/admin">
@@ -266,7 +266,7 @@ export default function BarbeariaPage() {
                   w={7}
                   h={7}
                   borderRadius="full"
-                  bg="blue.500"
+                  bg="purple.500"
                   color="white"
                   display="flex"
                   alignItems="center"
@@ -291,10 +291,10 @@ export default function BarbeariaPage() {
                       borderRadius="2xl"
                       bg={cardBg}
                       border="2px solid"
-                      borderColor={isSelected ? 'blue.400' : borderColor}
+                      borderColor={isSelected ? 'purple.400' : borderColor}
                       cursor="pointer"
                       transition="all 0.2s ease"
-                      _hover={{ borderColor: 'blue.300', transform: 'translateY(-2px)' }}
+                      _hover={{ borderColor: 'purple.300', transform: 'translateY(-2px)' }}
                       onClick={() => setSelectedService(service)}
                       position="relative"
                     >
@@ -303,7 +303,7 @@ export default function BarbeariaPage() {
                           position="absolute"
                           top={3}
                           right={3}
-                          colorScheme="blue"
+                          colorScheme="purple"
                           borderRadius="full"
                         >
                           <FiCheck />
@@ -321,7 +321,7 @@ export default function BarbeariaPage() {
                           <FiClock size={12} />
                           <Text>{service.durationMin} min</Text>
                         </HStack>
-                        <Text fontWeight="800" color="blue.400" fontSize="md">
+                        <Text fontWeight="800" color="purple.400" fontSize="md">
                           R$ {service.price.toFixed(2).replace('.', ',')}
                         </Text>
                       </Flex>
@@ -338,7 +338,7 @@ export default function BarbeariaPage() {
                   w={7}
                   h={7}
                   borderRadius="full"
-                  bg="blue.500"
+                  bg="purple.500"
                   color="white"
                   display="flex"
                   alignItems="center"
@@ -360,10 +360,10 @@ export default function BarbeariaPage() {
                   borderRadius="2xl"
                   bg={cardBg}
                   border="2px solid"
-                  borderColor={selectedBarber === null ? 'blue.400' : borderColor}
+                  borderColor={selectedBarber === null ? 'purple.400' : borderColor}
                   cursor="pointer"
                   transition="all 0.2s ease"
-                  _hover={{ borderColor: 'blue.300' }}
+                  _hover={{ borderColor: 'purple.300' }}
                   onClick={() => setSelectedBarber(null)}
                   textAlign="center"
                 >
@@ -385,10 +385,10 @@ export default function BarbeariaPage() {
                       borderRadius="2xl"
                       bg={cardBg}
                       border="2px solid"
-                      borderColor={isSelected ? 'blue.400' : borderColor}
+                      borderColor={isSelected ? 'purple.400' : borderColor}
                       cursor="pointer"
                       transition="all 0.2s ease"
-                      _hover={{ borderColor: 'blue.300' }}
+                      _hover={{ borderColor: 'purple.300' }}
                       onClick={() => setSelectedBarber(barber)}
                       textAlign="center"
                     >
@@ -412,7 +412,7 @@ export default function BarbeariaPage() {
                   w={7}
                   h={7}
                   borderRadius="full"
-                  bg="blue.500"
+                  bg="purple.500"
                   color="white"
                   display="flex"
                   alignItems="center"
@@ -461,9 +461,9 @@ export default function BarbeariaPage() {
                           flex={1}
                           borderRadius="xl"
                           variant={isSelected ? 'solid' : 'outline'}
-                          colorScheme="blue"
-                          bg={isSelected ? 'blue.500' : 'transparent'}
-                          borderColor={isSelected ? 'blue.500' : borderColor}
+                          colorScheme="purple"
+                          bg={isSelected ? 'purple.500' : 'transparent'}
+                          borderColor={isSelected ? 'purple.500' : borderColor}
                           onClick={() => setSelectedShift(shift.key as 'manha' | 'tarde' | 'noite')}
                         >
                           {shift.label}
@@ -501,7 +501,7 @@ export default function BarbeariaPage() {
                     {selectedService?.name || 'Nenhum'}
                   </Text>
                   {selectedService && (
-                    <Text fontSize="xs" color="blue.400" fontWeight="700">
+                    <Text fontSize="xs" color="purple.400" fontWeight="700">
                       R$ {selectedService.price.toFixed(2).replace('.', ',')} ({selectedService.durationMin} min)
                     </Text>
                   )}

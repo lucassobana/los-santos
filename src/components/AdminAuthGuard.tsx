@@ -21,6 +21,7 @@ import {
   Spinner,
   Center,
   Divider,
+  Image,
 } from '@chakra-ui/react';
 import {
   FiLock,
@@ -47,8 +48,9 @@ export default function AdminAuthGuard({ module, children }: AdminAuthGuardProps
   const [isLoading, setIsLoading] = useState(false);
 
   const isManicure = module === 'manicure';
-  const accentColor = isManicure ? 'pink.400' : 'brand.400';
-  const accentHover = isManicure ? 'pink.500' : 'brand.500';
+  const accentColor = isManicure ? 'pistachio.400' : 'purple.400';
+  const accentHover = isManicure ? 'pistachio.500' : 'purple.500';
+  const buttonTextColor = isManicure ? 'black' : 'white';
   const moduleLabel = isManicure ? 'Manicure' : 'Barbearia & Loja';
   const otherModuleUrl = isManicure ? '/admin' : '/admin/manicure';
   const otherModuleLabel = isManicure ? 'Painel Barbearia & Loja' : 'Painel Manicure';
@@ -103,24 +105,20 @@ export default function AdminAuthGuard({ module, children }: AdminAuthGuardProps
             left={0}
             right={0}
             h="4px"
-            bg={isManicure ? 'linear-gradient(90deg, #ed64a6, #d53f8c)' : 'linear-gradient(90deg, #d9a647, #c58d2b)'}
+            bg={isManicure ? 'linear-gradient(90deg, #98c75e, #6a9636)' : 'linear-gradient(90deg, #9F7AEA, #6B46C1)'}
           />
 
           <VStack spacing={6} align="stretch">
             {/* Cabeçalho */}
             <VStack spacing={3} textAlign="center">
-              <Center
-                w={14}
-                h={14}
-                borderRadius="2xl"
-                bg={isManicure ? 'rgba(237, 100, 166, 0.12)' : 'rgba(217, 166, 71, 0.12)'}
-                color={accentColor}
-                border="1px solid"
-                borderColor={isManicure ? 'rgba(237, 100, 166, 0.3)' : 'rgba(217, 166, 71, 0.3)'}
-                fontSize="2xl"
-              >
-                {isManicure ? <FiHeart /> : <FiScissors />}
-              </Center>
+              <Image
+                src="/logo.jpg"
+                alt="Los Santos House"
+                h="72px"
+                w="auto"
+                objectFit="contain"
+                borderRadius="xl"
+              />
 
               <VStack spacing={1}>
                 <HStack justify="center" spacing={2}>
@@ -128,7 +126,7 @@ export default function AdminAuthGuard({ module, children }: AdminAuthGuardProps
                     Acesso Restrito
                   </Heading>
                   <Badge
-                    colorScheme={isManicure ? 'pink' : 'yellow'}
+                    colorScheme={isManicure ? 'pistachio' : 'purple'}
                     variant="subtle"
                     px={2}
                     py={0.5}
@@ -213,7 +211,7 @@ export default function AdminAuthGuard({ module, children }: AdminAuthGuardProps
                   type="submit"
                   w="full"
                   bg={accentColor}
-                  color="black"
+                  color={buttonTextColor}
                   fontWeight="700"
                   borderRadius="lg"
                   _hover={{ bg: accentHover }}

@@ -99,9 +99,9 @@ export default function AdminCalendarView({
   onOpenNewAppointmentModal,
 }: AdminCalendarViewProps) {
   const isManicure = module === 'manicure';
-  const themeAccent = isManicure ? '#ed64a6' : '#d9a647';
-  const themeBgBadge = isManicure ? 'pink.900' : 'yellow.900';
-  const themeTextBadge = isManicure ? 'pink.200' : 'yellow.200';
+  const themeAccent = isManicure ? '#98c75e' : '#9F7AEA';
+  const themeBgBadge = isManicure ? 'pistachio.900' : 'purple.900';
+  const themeTextBadge = isManicure ? 'pistachio.200' : 'purple.200';
   const roleLabel = isManicure ? 'Manicure' : 'Barbeiro';
 
   const today = useMemo(() => new Date(), []);
@@ -678,8 +678,8 @@ export default function AdminCalendarView({
                     bg={
                       isSelected
                         ? isManicure
-                          ? 'rgba(237, 100, 166, 0.12)'
-                          : 'rgba(217, 166, 71, 0.12)'
+                          ? 'rgba(152, 199, 94, 0.14)'
+                          : 'rgba(159, 122, 234, 0.14)'
                         : item.isCurrentMonth
                         ? '#0b0d13'
                         : '#08090d'
@@ -690,8 +690,8 @@ export default function AdminCalendarView({
                         ? themeAccent
                         : item.isToday
                         ? isManicure
-                          ? 'pink.500'
-                          : 'yellow.500'
+                          ? 'pistachio.500'
+                          : 'purple.500'
                         : borderColor
                     }
                     opacity={item.isCurrentMonth ? 1 : 0.4}
@@ -711,8 +711,8 @@ export default function AdminCalendarView({
                             ? themeAccent
                             : item.isToday
                             ? isManicure
-                              ? 'pink.300'
-                              : 'yellow.300'
+                              ? 'pistachio.300'
+                              : 'purple.300'
                             : 'white'
                         }
                       >
@@ -813,7 +813,7 @@ export default function AdminCalendarView({
             {/* Cabeçalho do Dia */}
             <Flex justify="space-between" align="flex-start" mb={4} pb={3} borderBottom="1px solid" borderColor={borderColor}>
               <Box>
-                <Badge colorScheme={isManicure ? 'pink' : 'yellow'} mb={1} fontSize="2xs" px={2} py={0.5} borderRadius="md">
+                <Badge colorScheme={isManicure ? 'pistachio' : 'purple'} mb={1} fontSize="2xs" px={2} py={0.5} borderRadius="md">
                   HORÁRIOS DO DIA
                 </Badge>
                 <Heading size="sm" color="white" textTransform="capitalize">
@@ -847,7 +847,7 @@ export default function AdminCalendarView({
                   <Button
                     size="xs"
                     variant="outline"
-                    colorScheme={isManicure ? 'pink' : 'yellow'}
+                    colorScheme={isManicure ? 'pistachio' : 'purple'}
                     leftIcon={<FiPlus />}
                     onClick={() => onOpenNewAppointmentModal(selectedDateStr)}
                   >
@@ -887,7 +887,7 @@ export default function AdminCalendarView({
                           borderRadius="full"
                           px={2}
                           py={0.5}
-                          colorScheme={group.appointments.length > 0 ? (isManicure ? 'pink' : 'yellow') : 'gray'}
+                          colorScheme={group.appointments.length > 0 ? (isManicure ? 'pistachio' : 'purple') : 'gray'}
                         >
                           {group.appointments.length} horário(s)
                         </Badge>
@@ -926,7 +926,7 @@ export default function AdminCalendarView({
           {/* Topo do dia selecionado na Grade */}
           <Flex justify="space-between" align="center" mb={6} flexWrap="wrap" gap={3}>
             <Box>
-              <Badge colorScheme={isManicure ? 'pink' : 'yellow'} mb={1} fontSize="2xs" px={2} py={0.5} borderRadius="md">
+              <Badge colorScheme={isManicure ? 'pistachio' : 'purple'} mb={1} fontSize="2xs" px={2} py={0.5} borderRadius="md">
                 GRADE DE HORÁRIOS DO DIA
               </Badge>
               <Heading size="md" color="white" textTransform="capitalize">
@@ -1010,7 +1010,7 @@ export default function AdminCalendarView({
                         borderRadius="full"
                         px={2.5}
                         py={0.5}
-                        colorScheme={group.appointments.length > 0 ? (isManicure ? 'pink' : 'yellow') : 'gray'}
+                        colorScheme={group.appointments.length > 0 ? (isManicure ? 'pistachio' : 'purple') : 'gray'}
                       >
                         {group.appointments.length} cliente(s)
                       </Badge>

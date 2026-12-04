@@ -19,6 +19,7 @@ import {
   useDisclosure,
   VStack,
   Divider,
+  Image,
 } from '@chakra-ui/react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -62,26 +63,20 @@ export default function Navbar() {
           <Flex h={{ base: 14, md: 16 }} alignItems="center" justifyContent="space-between">
             {/* Logo */}
             <Link href="/">
-              <Flex alignItems="center" gap={2} cursor="pointer">
-                <Box
-                  w={{ base: 7, md: 8 }}
-                  h={{ base: 7, md: 8 }}
+              <Flex alignItems="center" gap={2.5} cursor="pointer">
+                <Image
+                  src="/logo.jpg"
+                  alt="Los Santos House"
+                  h={{ base: '36px', md: '44px' }}
+                  w="auto"
+                  objectFit="contain"
                   borderRadius="lg"
-                  bgGradient="linear(to-br, brand.400, brand.600)"
-                  display="flex"
-                  alignItems="center"
-                  justifyContent="center"
-                  fontWeight="900"
-                  color="black"
-                  fontSize={{ base: 'sm', md: 'lg' }}
-                  boxShadow="0 0 15px rgba(217, 166, 71, 0.4)"
-                >
-                  LS
-                </Box>
+                  boxShadow="0 0 15px rgba(217, 166, 71, 0.25)"
+                />
                 <Box>
                   <Text
                     fontWeight="800"
-                    fontSize={{ base: 'md', md: 'lg' }}
+                    fontSize={{ base: 'sm', md: 'md' }}
                     letterSpacing="widest"
                     bgGradient="linear(to-r, white, gray.300)"
                     bgClip="text"
@@ -89,8 +84,8 @@ export default function Navbar() {
                   >
                     Los Santos
                   </Text>
-                  <Text fontSize="2xs" color="gray.400" letterSpacing="wider" mt="-1" display={{ base: 'none', sm: 'block' }}>
-                    CONCEPT & STYLE
+                  <Text fontSize="2xs" color="brand.400" letterSpacing="wider" mt="-1" display={{ base: 'none', sm: 'block' }}>
+                    HOUSE
                   </Text>
                 </Box>
               </Flex>
@@ -188,24 +183,23 @@ export default function Navbar() {
         <DrawerContent bg="#12151e" borderRight="1px solid" borderColor="#232936">
           <DrawerCloseButton color="gray.400" top={4} right={4} />
           <DrawerHeader borderBottom="1px solid" borderColor="#232936" py={4}>
-            <Flex align="center" gap={2}>
-              <Box
-                w={7}
-                h={7}
-                borderRadius="lg"
-                bgGradient="linear(to-br, brand.400, brand.600)"
-                display="flex"
-                alignItems="center"
-                justifyContent="center"
-                fontWeight="900"
-                color="black"
-                fontSize="sm"
-              >
-                LS
+            <Flex align="center" gap={2.5}>
+              <Image
+                src="/logo.jpg"
+                alt="Los Santos House"
+                h="36px"
+                w="auto"
+                objectFit="contain"
+                borderRadius="md"
+              />
+              <Box>
+                <Text fontWeight="800" fontSize="md" letterSpacing="wider">
+                  LOS SANTOS
+                </Text>
+                <Text fontSize="2xs" color="brand.400" letterSpacing="widest" mt="-1">
+                  HOUSE
+                </Text>
               </Box>
-              <Text fontWeight="800" fontSize="md" letterSpacing="wider">
-                LOS SANTOS
-              </Text>
             </Flex>
           </DrawerHeader>
 

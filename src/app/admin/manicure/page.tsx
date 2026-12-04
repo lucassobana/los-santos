@@ -722,13 +722,13 @@ export default function AdminManicurePage() {
 
   const shiftBadges: Record<string, string> = {
     manha: 'orange',
-    tarde: 'pink',
+    tarde: 'pistachio',
     noite: 'purple',
   };
   const statusColors: Record<string, string> = {
     solicitado: 'yellow',
     agendado: 'purple',
-    confirmado: 'pink',
+    confirmado: 'pistachio',
     concluido: 'green',
     pendente: 'yellow',
     cancelado: 'red',
@@ -763,7 +763,7 @@ export default function AdminManicurePage() {
             >
               <Box>
                 <HStack spacing={2} mb={1}>
-                  <Badge colorScheme="pink" px={2} py={0.5} borderRadius="md" fontSize="2xs" fontWeight="800">
+                  <Badge colorScheme="pistachio" px={2} py={0.5} borderRadius="md" fontSize="2xs" fontWeight="800">
                     DASHBOARD MANICURE
                   </Badge>
                   <Text fontSize="2xs" color="gray.400">
@@ -780,9 +780,9 @@ export default function AdminManicurePage() {
 
               <Button
                 size="sm"
-                bg="pink.500"
-                color="white"
-                _hover={{ bg: 'pink.600' }}
+                bg="pistachio.500"
+                color="black"
+                _hover={{ bg: 'pistachio.400' }}
                 borderRadius="xl"
                 leftIcon={<FiPlus />}
                 onClick={openAptModal}
@@ -879,7 +879,7 @@ export default function AdminManicurePage() {
             >
               {displayedAppointments.length === 0 ? (
                 <Box textAlign="center" py={12}>
-                  <FiHeart size={36} color="#ed64a6" style={{ margin: '0 auto 12px' }} />
+                  <FiHeart size={36} color="#98c75e" style={{ margin: '0 auto 12px' }} />
                   <Text color="gray.400" fontSize="sm">
                     Nenhum agendamento de manicure encontrado para os filtros selecionados.
                   </Text>
@@ -912,18 +912,18 @@ export default function AdminManicurePage() {
                       >
                         <Flex justify="space-between" align="center" mb={2}>
                           <HStack spacing={2}>
-                            <Avatar size="xs" name={apt.professionalName} bg="pink.500" color="white" />
+                            <Avatar size="xs" name={apt.professionalName} bg="pistachio.500" color="white" />
                             <Text fontWeight="700" fontSize="sm" color="white">
                               {apt.customerName}
                             </Text>
                           </HStack>
-                          <Badge colorScheme={statusColors[apt.status] || 'pink'} borderRadius="full" px={2} fontSize="2xs">
+                          <Badge colorScheme={statusColors[apt.status] || 'pistachio'} borderRadius="full" px={2} fontSize="2xs">
                             {apt.status}
                           </Badge>
                         </Flex>
 
                         <Text fontSize="xs" color="gray.300" mb={1}>
-                          <Text as="span" fontWeight="700" color="pink.400">
+                          <Text as="span" fontWeight="700" color="pistachio.400">
                             {apt.serviceName}
                           </Text>{' '}
                           • com {apt.professionalName}
@@ -936,7 +936,7 @@ export default function AdminManicurePage() {
                               {apt.shift}
                             </Badge>
                           </Text>
-                          <Text fontWeight="800" color="pink.400" fontSize="xs">
+                          <Text fontWeight="800" color="pistachio.400" fontSize="xs">
                             R$ {apt.price.toFixed(2).replace('.', ',')}
                           </Text>
                         </Flex>
@@ -969,7 +969,7 @@ export default function AdminManicurePage() {
                               </Button>
                               <Button
                                 size="xs"
-                                colorScheme="pink"
+                                colorScheme="pistachio"
                                 variant="outline"
                                 flex={1}
                                 leftIcon={<FiCheckCircle />}
@@ -1042,11 +1042,11 @@ export default function AdminManicurePage() {
                             </Td>
                             <Td>
                               <HStack spacing={2}>
-                                <Avatar size="xs" name={apt.professionalName} bg="pink.500" color="white" />
+                                <Avatar size="xs" name={apt.professionalName} bg="pistachio.500" color="white" />
                                 <Text>{apt.professionalName}</Text>
                               </HStack>
                             </Td>
-                            <Td color="pink.400" fontWeight="600">
+                            <Td color="pistachio.400" fontWeight="600">
                               {apt.serviceName}
                             </Td>
                             <Td>
@@ -1058,7 +1058,7 @@ export default function AdminManicurePage() {
                               R$ {apt.price.toFixed(2).replace('.', ',')}
                             </Td>
                             <Td>
-                              <Badge colorScheme={statusColors[apt.status] || 'pink'} borderRadius="full" px={2}>
+                              <Badge colorScheme={statusColors[apt.status] || 'pistachio'} borderRadius="full" px={2}>
                                 {apt.status}
                               </Badge>
                             </Td>
@@ -1090,7 +1090,7 @@ export default function AdminManicurePage() {
                                     />
                                     <Button
                                       size="xs"
-                                      colorScheme="pink"
+                                      colorScheme="pistachio"
                                       variant="outline"
                                       leftIcon={<FiCheckCircle />}
                                       title="Marcar como Confirmado"
@@ -1152,8 +1152,8 @@ export default function AdminManicurePage() {
                       setItemsPerPage(newVal);
                       setCurrentPage(1);
                     }}
-                    colorScheme="pink"
-                    accentColor="#ed64a6"
+                    colorScheme="pistachio"
+                    accentColor="#98c75e"
                     itemLabel="clientes"
                   />
                 </>
@@ -1197,7 +1197,7 @@ export default function AdminManicurePage() {
             >
               <Box>
                 <HStack spacing={2} mb={1}>
-                  <Badge colorScheme="pink" px={2} py={0.5} borderRadius="md" fontSize="2xs" fontWeight="800">
+                  <Badge colorScheme="pistachio" px={2} py={0.5} borderRadius="md" fontSize="2xs" fontWeight="800">
                     FINANCEIRO MANICURE
                   </Badge>
                   <Text fontSize="2xs" color="gray.400">
@@ -1214,9 +1214,9 @@ export default function AdminManicurePage() {
 
               <Button
                 size="sm"
-                bg="pink.500"
-                color="white"
-                _hover={{ bg: 'pink.600' }}
+                bg="pistachio.500"
+                color="black"
+                _hover={{ bg: 'pistachio.400' }}
                 borderRadius="xl"
                 leftIcon={<FiShoppingBag />}
                 onClick={openSaleModal}
@@ -1246,7 +1246,7 @@ export default function AdminManicurePage() {
                   <Box
                     p={2}
                     borderRadius="lg"
-                    bg="pink.500"
+                    bg="pistachio.500"
                     color="white"
                     display="flex"
                     alignItems="center"
@@ -1321,9 +1321,9 @@ export default function AdminManicurePage() {
                           flex={1}
                           borderRadius="lg"
                           variant={filterPeriod === period ? 'solid' : 'ghost'}
-                          colorScheme="pink"
-                          bg={filterPeriod === period ? 'pink.500' : 'transparent'}
-                          color={filterPeriod === period ? 'white' : 'gray.400'}
+                          colorScheme="pistachio"
+                          bg={filterPeriod === period ? 'pistachio.500' : 'transparent'}
+                          color={filterPeriod === period ? 'black' : 'gray.400'}
                           onClick={() => setFilterPeriod(period)}
                           textTransform="capitalize"
                           fontSize="2xs"
@@ -1341,17 +1341,17 @@ export default function AdminManicurePage() {
             {/* Cards de Métricas */}
             <SimpleGrid columns={{ base: 1, sm: 2, lg: 4 }} spacing={{ base: 3, sm: 4, md: 6 }} mb={{ base: 6, md: 10 }}>
               {/* Total Arrecadado */}
-              <Card bg={cardBg} border="1px solid" borderColor="pink.500" borderRadius="2xl">
+              <Card bg={cardBg} border="1px solid" borderColor="pistachio.500" borderRadius="2xl">
                 <CardBody p={{ base: 4, sm: 5 }}>
                   <HStack justify="space-between">
                     <Text fontSize="2xs" fontWeight="700" color="gray.400" textTransform="uppercase">
                       Total ({filterPeriod})
                     </Text>
-                    <Box p={1.5} borderRadius="lg" bg="pink.500" color="white">
+                    <Box p={1.5} borderRadius="lg" bg="pistachio.500" color="white">
                       <FiDollarSign size={14} />
                     </Box>
                   </HStack>
-                  <Heading size={{ base: 'lg', md: 'xl' }} mt={2} color="pink.400" fontWeight="900">
+                  <Heading size={{ base: 'lg', md: 'xl' }} mt={2} color="pistachio.400" fontWeight="900">
                     R$ {metrics.totalRevenue.toFixed(2).replace('.', ',')}
                   </Heading>
                   <Text fontSize="2xs" color="gray.500" mt={1}>
@@ -1450,7 +1450,7 @@ export default function AdminManicurePage() {
                       borderColor={borderColor}
                     >
                       <HStack spacing={3} mb={3}>
-                        <Avatar size="sm" name={m.name} src={m.avatar} bg="pink.500" color="white" />
+                        <Avatar size="sm" name={m.name} src={m.avatar} bg="pistachio.500" color="white" />
                         <Box>
                           <Text fontWeight="700" fontSize="sm" color="white">
                             {m.name}
@@ -1465,7 +1465,7 @@ export default function AdminManicurePage() {
                         <Text fontSize="xs" color="gray.400">
                           {profApts.length} atendimentos
                         </Text>
-                        <Text fontWeight="900" color="pink.400" fontSize="sm">
+                        <Text fontWeight="900" color="pistachio.400" fontSize="sm">
                           R$ {profRevenue.toFixed(2).replace('.', ',')}
                         </Text>
                       </Flex>
@@ -1525,7 +1525,7 @@ export default function AdminManicurePage() {
                           <Text fontSize="2xs" color="gray.400">
                             {ord.date.split('-').reverse().join('/')}
                           </Text>
-                          <Text fontWeight="800" color="pink.400" fontSize="sm">
+                          <Text fontWeight="800" color="pistachio.400" fontSize="sm">
                             R$ {ord.totalAmount.toFixed(2).replace('.', ',')}
                           </Text>
                         </Flex>
@@ -1559,7 +1559,7 @@ export default function AdminManicurePage() {
                                 ))}
                               </VStack>
                             </Td>
-                            <Td isNumeric fontWeight="700" color="pink.400">
+                            <Td isNumeric fontWeight="700" color="pistachio.400">
                               R$ {ord.totalAmount.toFixed(2).replace('.', ',')}
                             </Td>
                             <Td>
@@ -1593,7 +1593,7 @@ export default function AdminManicurePage() {
             >
               <Box>
                 <HStack spacing={2} mb={1}>
-                  <Badge colorScheme="pink" px={2} py={0.5} borderRadius="md" fontSize="2xs" fontWeight="800">
+                  <Badge colorScheme="pistachio" px={2} py={0.5} borderRadius="md" fontSize="2xs" fontWeight="800">
                     GESTÃO & PROCEDIMENTOS
                   </Badge>
                   <Text fontSize="2xs" color="gray.400">
@@ -1612,9 +1612,9 @@ export default function AdminManicurePage() {
               {cadastrosSubTab === 'procedimentos' && (
                 <Button
                   size="sm"
-                  bg="pink.500"
-                  color="white"
-                  _hover={{ bg: 'pink.600' }}
+                  bg="pistachio.500"
+                  color="black"
+                  _hover={{ bg: 'pistachio.400' }}
                   borderRadius="xl"
                   leftIcon={<FiPlus />}
                   onClick={openServiceModal}
@@ -1627,9 +1627,9 @@ export default function AdminManicurePage() {
               {cadastrosSubTab === 'produtos' && (
                 <Button
                   size="sm"
-                  bg="pink.500"
-                  color="white"
-                  _hover={{ bg: 'pink.600' }}
+                  bg="pistachio.500"
+                  color="black"
+                  _hover={{ bg: 'pistachio.400' }}
                   borderRadius="xl"
                   leftIcon={<FiPlus />}
                   onClick={openProductModal}
@@ -1642,9 +1642,9 @@ export default function AdminManicurePage() {
               {cadastrosSubTab === 'manicures' && (
                 <Button
                   size="sm"
-                  bg="pink.500"
-                  color="white"
-                  _hover={{ bg: 'pink.600' }}
+                  bg="pistachio.500"
+                  color="black"
+                  _hover={{ bg: 'pistachio.400' }}
                   borderRadius="xl"
                   leftIcon={<FiPlus />}
                   onClick={openManicureModal}
@@ -1671,9 +1671,9 @@ export default function AdminManicurePage() {
                 size="sm"
                 borderRadius="xl"
                 variant={cadastrosSubTab === 'procedimentos' ? 'solid' : 'outline'}
-                colorScheme="pink"
-                bg={cadastrosSubTab === 'procedimentos' ? 'pink.500' : 'transparent'}
-                color={cadastrosSubTab === 'procedimentos' ? 'white' : 'gray.300'}
+                colorScheme="pistachio"
+                bg={cadastrosSubTab === 'procedimentos' ? 'pistachio.500' : 'transparent'}
+                color={cadastrosSubTab === 'procedimentos' ? 'black' : 'gray.300'}
                 onClick={() => setCadastrosSubTab('procedimentos')}
                 leftIcon={<FiLayers />}
                 fontSize="xs"
@@ -1686,9 +1686,9 @@ export default function AdminManicurePage() {
                 size="sm"
                 borderRadius="xl"
                 variant={cadastrosSubTab === 'produtos' ? 'solid' : 'outline'}
-                colorScheme="pink"
-                bg={cadastrosSubTab === 'produtos' ? 'pink.500' : 'transparent'}
-                color={cadastrosSubTab === 'produtos' ? 'white' : 'gray.300'}
+                colorScheme="pistachio"
+                bg={cadastrosSubTab === 'produtos' ? 'pistachio.500' : 'transparent'}
+                color={cadastrosSubTab === 'produtos' ? 'black' : 'gray.300'}
                 onClick={() => setCadastrosSubTab('produtos')}
                 leftIcon={<FiShoppingBag />}
                 fontSize="xs"
@@ -1701,9 +1701,9 @@ export default function AdminManicurePage() {
                 size="sm"
                 borderRadius="xl"
                 variant={cadastrosSubTab === 'manicures' ? 'solid' : 'outline'}
-                colorScheme="pink"
-                bg={cadastrosSubTab === 'manicures' ? 'pink.500' : 'transparent'}
-                color={cadastrosSubTab === 'manicures' ? 'white' : 'gray.300'}
+                colorScheme="pistachio"
+                bg={cadastrosSubTab === 'manicures' ? 'pistachio.500' : 'transparent'}
+                color={cadastrosSubTab === 'manicures' ? 'black' : 'gray.300'}
                 onClick={() => setCadastrosSubTab('manicures')}
                 leftIcon={<FiUsers />}
                 fontSize="xs"
@@ -1746,7 +1746,7 @@ export default function AdminManicurePage() {
                       >
                         <Box>
                           <Flex justify="space-between" align="flex-start" mb={2}>
-                            <Badge colorScheme="pink" px={2} borderRadius="md" fontSize="2xs">
+                            <Badge colorScheme="pistachio" px={2} borderRadius="md" fontSize="2xs">
                               {serv.category || 'Unhas'}
                             </Badge>
                             <IconButton
@@ -1773,7 +1773,7 @@ export default function AdminManicurePage() {
                             <FiClock size={12} />
                             <Text>{serv.durationMin} min</Text>
                           </HStack>
-                          <Text fontWeight="900" color="pink.400" fontSize="md">
+                          <Text fontWeight="900" color="pistachio.400" fontSize="md">
                             R$ {serv.price.toFixed(2).replace('.', ',')}
                           </Text>
                         </Flex>
@@ -1847,7 +1847,7 @@ export default function AdminManicurePage() {
 
                         <Box pt={2} borderTop="1px solid" borderColor="whiteAlpha.100">
                           <Flex justify="space-between" align="center" mb={2}>
-                            <Text fontWeight="900" color="pink.400" fontSize="sm">
+                            <Text fontWeight="900" color="pistachio.400" fontSize="sm">
                               R$ {prod.price.toFixed(2).replace('.', ',')}
                             </Text>
                             <IconButton
@@ -1866,7 +1866,7 @@ export default function AdminManicurePage() {
                             </Text>
                             <Switch
                               size="sm"
-                              colorScheme="pink"
+                              colorScheme="pistachio"
                               isChecked={prod.inStock}
                               onChange={() => handleToggleProductStock(prod.id, prod.inStock)}
                             />
@@ -1909,12 +1909,12 @@ export default function AdminManicurePage() {
                       >
                         <Flex justify="space-between" align="flex-start" mb={3}>
                           <HStack spacing={3}>
-                            <Avatar size="md" name={m.name} src={m.avatar} bg="pink.500" color="white" />
+                            <Avatar size="md" name={m.name} src={m.avatar} bg="pistachio.500" color="white" />
                             <Box>
                               <Text fontWeight="800" fontSize="sm" color="white">
                                 {m.name}
                               </Text>
-                              <Badge colorScheme="pink" borderRadius="md" px={2} fontSize="2xs">
+                              <Badge colorScheme="pistachio" borderRadius="md" px={2} fontSize="2xs">
                                 Manicure
                               </Badge>
                             </Box>
@@ -2047,7 +2047,7 @@ export default function AdminManicurePage() {
             <Button variant="ghost" onClick={closeAptModal}>
               Cancelar
             </Button>
-            <Button bg="pink.500" color="white" _hover={{ bg: 'pink.600' }} onClick={handleCreateAppointment}>
+            <Button bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateAppointment}>
               Criar Agendamento
             </Button>
           </ModalFooter>
@@ -2102,7 +2102,7 @@ export default function AdminManicurePage() {
             <Button variant="ghost" onClick={closeSaleModal}>
               Cancelar
             </Button>
-            <Button bg="pink.500" color="white" _hover={{ bg: 'pink.600' }} onClick={handleCreateSale}>
+            <Button bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateSale}>
               Confirmar Venda
             </Button>
           </ModalFooter>
@@ -2146,7 +2146,7 @@ export default function AdminManicurePage() {
                 value={newProfAvatar}
                 onChange={setNewProfAvatar}
                 folder="manicures"
-                accentColor="pink.400"
+                accentColor="pistachio.400"
                 helperText="Selecione uma foto de rosto da manicure."
               />
             </VStack>
@@ -2155,7 +2155,7 @@ export default function AdminManicurePage() {
             <Button variant="ghost" onClick={closeManicureModal}>
               Cancelar
             </Button>
-            <Button bg="pink.500" color="white" _hover={{ bg: 'pink.600' }} onClick={handleCreateManicure}>
+            <Button bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateManicure}>
               Adicionar Manicure
             </Button>
           </ModalFooter>
@@ -2241,7 +2241,7 @@ export default function AdminManicurePage() {
             <Button variant="ghost" onClick={closeServiceModal}>
               Cancelar
             </Button>
-            <Button bg="pink.500" color="white" _hover={{ bg: 'pink.600' }} onClick={handleCreateService}>
+            <Button bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateService}>
               Salvar Procedimento
             </Button>
           </ModalFooter>
@@ -2302,7 +2302,7 @@ export default function AdminManicurePage() {
                 value={newProductImage}
                 onChange={setNewProductImage}
                 folder="esmaltes"
-                accentColor="pink.400"
+                accentColor="pistachio.400"
                 helperText="Faça upload da foto do esmalte ou produto de cuidados."
               />
 
@@ -2323,7 +2323,7 @@ export default function AdminManicurePage() {
             <Button variant="ghost" onClick={closeProductModal}>
               Cancelar
             </Button>
-            <Button bg="pink.500" color="white" _hover={{ bg: 'pink.600' }} onClick={handleCreateProduct}>
+            <Button bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateProduct}>
               Salvar Produto
             </Button>
           </ModalFooter>
@@ -2343,7 +2343,7 @@ export default function AdminManicurePage() {
               <VStack spacing={4} align="stretch">
                 <Box bg="#0b0d13" p={3} borderRadius="xl" border="1px solid" borderColor={borderColor} fontSize="xs">
                   <Text color="gray.400">Cliente: <strong style={{ color: '#fff' }}>{activeSchedulingApt.customerName}</strong></Text>
-                  <Text color="gray.400">Procedimento: <strong style={{ color: '#ed64a6' }}>{activeSchedulingApt.serviceName}</strong></Text>
+                  <Text color="gray.400">Procedimento: <strong style={{ color: '#98c75e' }}>{activeSchedulingApt.serviceName}</strong></Text>
                   <Text color="gray.400">Manicure: <strong style={{ color: '#fff' }}>{activeSchedulingApt.professionalName}</strong></Text>
                   <Text color="gray.400">Data sugerida: <strong style={{ color: '#fff' }}>{activeSchedulingApt.date.split('-').reverse().join('/')}</strong> (Turno: {activeSchedulingApt.shift})</Text>
                   {activeSchedulingApt.customerPhone && (

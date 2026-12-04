@@ -11,6 +11,7 @@ import {
   Button,
   Badge,
   Flex,
+  Image,
 } from '@chakra-ui/react';
 import Link from 'next/link';
 import { FiShoppingBag, FiScissors, FiHeart, FiArrowRight } from 'react-icons/fi';
@@ -62,6 +63,18 @@ export default function HomePage() {
         />
 
         <Container maxW="container.lg" px={{ base: 4, sm: 6 }}>
+          <Flex justify="center" mb={{ base: 4, md: 6 }}>
+            <Image
+              src="/logo.jpg"
+              alt="Los Santos House"
+              h={{ base: '110px', sm: '140px', md: '170px' }}
+              w="auto"
+              objectFit="contain"
+              borderRadius="2xl"
+              boxShadow="0 12px 40px rgba(0, 0, 0, 0.6)"
+            />
+          </Flex>
+
           <Badge
             colorScheme="yellow"
             variant="outline"
@@ -75,7 +88,7 @@ export default function HomePage() {
             borderColor="brand.400"
             color="brand.400"
           >
-            Portal de Serviços • Los Santos
+            Portal de Serviços • Los Santos House
           </Badge>
 
           <Heading
@@ -131,8 +144,8 @@ export default function HomePage() {
             description="Escolha seu barbeiro de preferência, selecione o serviço e envie sua solicitação de agendamento diretamente para o WhatsApp da barbearia."
             href="/barbearia"
             icon={FiScissors}
-            accentColor="#3182ce"
-            gradient="linear(to-r, #2b6cb0, #4299e1)"
+            accentColor="#9F7AEA"
+            gradient="linear(to-r, #6B46C1, #9F7AEA)"
             tag="Agendamento Fácil"
             buttonText="Agendar Barbearia"
           />
@@ -144,8 +157,8 @@ export default function HomePage() {
             description="Confira os serviços de manicure tradicional, alongamento em fibra e esmaltação em gel. Agende sua sessão pelo WhatsApp com a manicure."
             href="/manicure"
             icon={FiHeart}
-            accentColor="#ed64a6"
-            gradient="linear(to-r, #d53f8c, #f687b3)"
+            accentColor="#98c75e"
+            gradient="linear(to-r, #6a9636, #98c75e)"
             tag="Agendamento Fácil"
             buttonText="Agendar Manicure"
           />

@@ -9,6 +9,7 @@ import {
   Button,
   Badge,
   Text,
+  Image,
   useToast,
 } from '@chakra-ui/react';
 import Link from 'next/link';
@@ -42,8 +43,10 @@ export default function AdminHeader({
   cadastrosCount,
 }: AdminHeaderProps) {
   const isManicure = currentModule === 'manicure';
-  const themeColor = isManicure ? 'pink' : 'yellow';
-  const activeColor = isManicure ? '#ed64a6' : '#d9a647';
+  const themeColor = isManicure ? 'pistachio' : 'purple';
+  const activeColor = isManicure ? '#98c75e' : '#805AD5';
+  const activeTextColor = isManicure ? 'black' : 'white';
+  const activeBadgeBg = isManicure ? 'blackAlpha.200' : 'whiteAlpha.300';
   const borderColor = '#232936';
   const { logout } = useAdminAuth();
   const toast = useToast();
@@ -77,24 +80,14 @@ export default function AdminHeader({
           <Flex justify="space-between" align="center" flexWrap="wrap" gap={2}>
             {/* Logo Admin */}
             <HStack spacing={{ base: 2, sm: 3 }}>
-              <Box
-                w={{ base: 7, sm: 8 }}
-                h={{ base: 7, sm: 8 }}
-                borderRadius="lg"
-                bgGradient={
-                  isManicure
-                    ? 'linear(to-br, pink.400, pink.600)'
-                    : 'linear(to-br, brand.400, brand.600)'
-                }
-                display="flex"
-                alignItems="center"
-                justifyContent="center"
-                fontWeight="900"
-                color="black"
-                fontSize={{ base: 'xs', sm: 'sm' }}
-              >
-                LS
-              </Box>
+              <Image
+                src="/logo.jpg"
+                alt="Los Santos House"
+                h={{ base: '32px', sm: '38px' }}
+                w="auto"
+                objectFit="contain"
+                borderRadius="md"
+              />
               <Box>
                 <HStack spacing={1.5}>
                   <Text fontWeight="900" fontSize={{ base: 'xs', sm: 'sm' }} letterSpacing="wider" color="white">
@@ -122,7 +115,7 @@ export default function AdminHeader({
                   <Button
                     size="xs"
                     variant="outline"
-                    colorScheme="yellow"
+                    colorScheme="purple"
                     borderRadius="lg"
                     leftIcon={<FiScissors size={11} />}
                     fontSize="2xs"
@@ -136,7 +129,7 @@ export default function AdminHeader({
                   <Button
                     size="xs"
                     variant="outline"
-                    colorScheme="pink"
+                    colorScheme="pistachio"
                     borderRadius="lg"
                     leftIcon={<FiHeart size={11} />}
                     fontSize="2xs"
@@ -201,10 +194,10 @@ export default function AdminHeader({
               whiteSpace="nowrap"
               variant={activeTab === 'dashboard' ? 'solid' : 'ghost'}
               bg={activeTab === 'dashboard' ? activeColor : 'transparent'}
-              color={activeTab === 'dashboard' ? (isManicure ? 'white' : 'black') : 'gray.400'}
+              color={activeTab === 'dashboard' ? activeTextColor : 'gray.400'}
               _hover={{
                 bg: activeTab === 'dashboard' ? activeColor : 'whiteAlpha.100',
-                color: activeTab === 'dashboard' ? (isManicure ? 'white' : 'black') : 'white',
+                color: activeTab === 'dashboard' ? activeTextColor : 'white',
               }}
               leftIcon={<FiGrid size={15} />}
               onClick={() => onTabChange('dashboard')}
@@ -219,8 +212,8 @@ export default function AdminHeader({
                   borderRadius="full"
                   px={1.5}
                   fontSize="2xs"
-                  bg={activeTab === 'dashboard' ? (isManicure ? 'whiteAlpha.300' : 'blackAlpha.300') : '#232936'}
-                  color={activeTab === 'dashboard' ? (isManicure ? 'white' : 'black') : 'gray.300'}
+                  bg={activeTab === 'dashboard' ? activeBadgeBg : '#232936'}
+                  color={activeTab === 'dashboard' ? activeTextColor : 'gray.300'}
                 >
                   {agendaCount}
                 </Badge>
@@ -235,10 +228,10 @@ export default function AdminHeader({
               whiteSpace="nowrap"
               variant={activeTab === 'agenda' ? 'solid' : 'ghost'}
               bg={activeTab === 'agenda' ? activeColor : 'transparent'}
-              color={activeTab === 'agenda' ? (isManicure ? 'white' : 'black') : 'gray.400'}
+              color={activeTab === 'agenda' ? activeTextColor : 'gray.400'}
               _hover={{
                 bg: activeTab === 'agenda' ? activeColor : 'whiteAlpha.100',
-                color: activeTab === 'agenda' ? (isManicure ? 'white' : 'black') : 'white',
+                color: activeTab === 'agenda' ? activeTextColor : 'white',
               }}
               leftIcon={<FiCalendar size={15} />}
               onClick={() => onTabChange('agenda')}
@@ -257,10 +250,10 @@ export default function AdminHeader({
               whiteSpace="nowrap"
               variant={activeTab === 'faturamento' ? 'solid' : 'ghost'}
               bg={activeTab === 'faturamento' ? activeColor : 'transparent'}
-              color={activeTab === 'faturamento' ? (isManicure ? 'white' : 'black') : 'gray.400'}
+              color={activeTab === 'faturamento' ? activeTextColor : 'gray.400'}
               _hover={{
                 bg: activeTab === 'faturamento' ? activeColor : 'whiteAlpha.100',
-                color: activeTab === 'faturamento' ? (isManicure ? 'white' : 'black') : 'white',
+                color: activeTab === 'faturamento' ? activeTextColor : 'white',
               }}
               leftIcon={<FiDollarSign size={15} />}
               onClick={() => onTabChange('faturamento')}
@@ -279,10 +272,10 @@ export default function AdminHeader({
               whiteSpace="nowrap"
               variant={activeTab === 'cadastros' ? 'solid' : 'ghost'}
               bg={activeTab === 'cadastros' ? activeColor : 'transparent'}
-              color={activeTab === 'cadastros' ? (isManicure ? 'white' : 'black') : 'gray.400'}
+              color={activeTab === 'cadastros' ? activeTextColor : 'gray.400'}
               _hover={{
                 bg: activeTab === 'cadastros' ? activeColor : 'whiteAlpha.100',
-                color: activeTab === 'cadastros' ? (isManicure ? 'white' : 'black') : 'white',
+                color: activeTab === 'cadastros' ? activeTextColor : 'white',
               }}
               leftIcon={<FiPlusSquare size={15} />}
               onClick={() => onTabChange('cadastros')}
@@ -297,8 +290,8 @@ export default function AdminHeader({
                   borderRadius="full"
                   px={1.5}
                   fontSize="2xs"
-                  bg={activeTab === 'cadastros' ? (isManicure ? 'whiteAlpha.300' : 'blackAlpha.300') : '#232936'}
-                  color={activeTab === 'cadastros' ? (isManicure ? 'white' : 'black') : 'gray.300'}
+                  bg={activeTab === 'cadastros' ? activeBadgeBg : '#232936'}
+                  color={activeTab === 'cadastros' ? activeTextColor : 'gray.300'}
                 >
                   {cadastrosCount}
                 </Badge>

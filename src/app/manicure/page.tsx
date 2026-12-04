@@ -243,7 +243,7 @@ export default function ManicurePublicPage() {
         <Container maxW="container.xl" px={{ base: 4, sm: 6, md: 8 }}>
           <VStack spacing={4} align="center" textAlign="center" maxW="3xl" mx="auto">
             <Badge
-              colorScheme="pink"
+              colorScheme="pistachio"
               variant="subtle"
               px={3}
               py={1}
@@ -282,7 +282,7 @@ export default function ManicurePublicPage() {
               <Box>
                 <HStack justify="space-between" mb={4}>
                   <Heading as="h2" size="md" color="white" display="flex" alignItems="center" gap={2}>
-                    <Text as="span" color="pink.400">1.</Text> Escolha o Procedimento
+                    <Text as="span" color="pistachio.400">1.</Text> Escolha o Procedimento
                   </Heading>
                   <Text fontSize="xs" color="gray.400">
                     {services.length} opções disponíveis
@@ -299,12 +299,12 @@ export default function ManicurePublicPage() {
                         borderRadius="xl"
                         bg={cardBg}
                         border="2px solid"
-                        borderColor={isSelected ? 'pink.400' : borderColor}
+                        borderColor={isSelected ? 'pistachio.400' : borderColor}
                         cursor="pointer"
                         transition="all 0.2s"
                         onClick={() => setSelectedService(service)}
                         _hover={{
-                          borderColor: isSelected ? 'pink.400' : 'gray.600',
+                          borderColor: isSelected ? 'pistachio.400' : 'gray.600',
                           transform: 'translateY(-2px)',
                         }}
                         position="relative"
@@ -314,7 +314,7 @@ export default function ManicurePublicPage() {
                             position="absolute"
                             top={3}
                             right={3}
-                            colorScheme="pink"
+                            colorScheme="pistachio"
                             variant="solid"
                             borderRadius="full"
                             px={2}
@@ -329,7 +329,7 @@ export default function ManicurePublicPage() {
                           {service.description}
                         </Text>
                         <Flex justify="space-between" align="center" mt="auto">
-                          <Text fontWeight="800" color="pink.300" fontSize="md">
+                          <Text fontWeight="800" color="pistachio.300" fontSize="md">
                             R$ {service.price.toFixed(2).replace('.', ',')}
                           </Text>
                           <HStack spacing={1} color="gray.400" fontSize="2xs">
@@ -346,7 +346,7 @@ export default function ManicurePublicPage() {
               {/* Etapa 2: Profissional */}
               <Box>
                 <Heading as="h2" size="md" color="white" mb={4} display="flex" alignItems="center" gap={2}>
-                  <Text as="span" color="pink.400">2.</Text> Escolha a Manicure
+                  <Text as="span" color="pistachio.400">2.</Text> Escolha a Manicure
                 </Heading>
 
                 <SimpleGrid columns={{ base: 2, sm: 3, md: 4 }} spacing={3}>
@@ -355,14 +355,14 @@ export default function ManicurePublicPage() {
                     borderRadius="xl"
                     bg={cardBg}
                     border="2px solid"
-                    borderColor={selectedManicurist === null ? 'pink.400' : borderColor}
+                    borderColor={selectedManicurist === null ? 'pistachio.400' : borderColor}
                     cursor="pointer"
                     textAlign="center"
                     transition="all 0.2s"
                     onClick={() => setSelectedManicurist(null)}
-                    _hover={{ borderColor: selectedManicurist === null ? 'pink.400' : 'gray.600' }}
+                    _hover={{ borderColor: selectedManicurist === null ? 'pistachio.400' : 'gray.600' }}
                   >
-                    <Avatar size="sm" name="Qualquer" bg="pink.900" color="pink.200" mb={2} />
+                    <Avatar size="sm" name="Qualquer" bg="pistachio.900" color="pistachio.200" mb={2} />
                     <Text fontWeight="600" fontSize="xs" color="white" noOfLines={1}>
                       Primeira Disponível
                     </Text>
@@ -380,18 +380,18 @@ export default function ManicurePublicPage() {
                         borderRadius="xl"
                         bg={cardBg}
                         border="2px solid"
-                        borderColor={isSelected ? 'pink.400' : borderColor}
+                        borderColor={isSelected ? 'pistachio.400' : borderColor}
                         cursor="pointer"
                         textAlign="center"
                         transition="all 0.2s"
                         onClick={() => setSelectedManicurist(manicurist)}
-                        _hover={{ borderColor: isSelected ? 'pink.400' : 'gray.600' }}
+                        _hover={{ borderColor: isSelected ? 'pistachio.400' : 'gray.600' }}
                       >
                         <Avatar size="sm" name={manicurist.name} src={manicurist.avatar} mb={2} />
                         <Text fontWeight="600" fontSize="xs" color="white" noOfLines={1}>
                           {manicurist.name}
                         </Text>
-                        <Text fontSize="2xs" color="pink.400" noOfLines={1}>
+                        <Text fontSize="2xs" color="pistachio.400" noOfLines={1}>
                           {manicurist.specialty || 'Manicure & Nail Designer'}
                         </Text>
                       </Box>
@@ -403,7 +403,7 @@ export default function ManicurePublicPage() {
               {/* Etapa 3: Data e Turno */}
               <Box>
                 <Heading as="h2" size="md" color="white" mb={4} display="flex" alignItems="center" gap={2}>
-                  <Text as="span" color="pink.400">3.</Text> Data e Preferência de Horário
+                  <Text as="span" color="pistachio.400">3.</Text> Data e Preferência de Horário
                 </Heading>
 
                 <SimpleGrid columns={{ base: 1, sm: 2 }} spacing={4}>
@@ -442,7 +442,7 @@ export default function ManicurePublicPage() {
                             flex={1}
                             fontSize="xs"
                             variant={isSelected ? 'solid' : 'outline'}
-                            colorScheme={isSelected ? 'pink' : 'gray'}
+                            colorScheme={isSelected ? 'pistachio' : 'gray'}
                             borderColor={borderColor}
                             onClick={() => setSelectedShift(t.key as 'manha' | 'tarde' | 'noite')}
                           >
@@ -482,7 +482,7 @@ export default function ManicurePublicPage() {
                     <Text fontWeight="700" color="white" fontSize="sm">
                       {selectedService.name}
                     </Text>
-                    <Text fontWeight="800" color="pink.400" fontSize="md" mt={1}>
+                    <Text fontWeight="800" color="pistachio.400" fontSize="md" mt={1}>
                       R$ {selectedService.price.toFixed(2).replace('.', ',')}
                     </Text>
                   </Box>

@@ -782,7 +782,7 @@ export default function AdminPage() {
             >
               <Box>
                 <HStack spacing={2} mb={1}>
-                  <Badge colorScheme="yellow" px={2} py={0.5} borderRadius="md" fontSize="2xs" fontWeight="800">
+                  <Badge colorScheme="purple" px={2} py={0.5} borderRadius="md" fontSize="2xs" fontWeight="800">
                     DASHBOARD BARBEARIA
                   </Badge>
                   <Text fontSize="2xs" color="gray.400">
@@ -799,9 +799,9 @@ export default function AdminPage() {
 
               <Button
                 size="sm"
-                bg="brand.500"
-                color="black"
-                _hover={{ bg: 'brand.400' }}
+                bg="purple.500"
+                color="white"
+                _hover={{ bg: 'purple.400' }}
                 borderRadius="xl"
                 leftIcon={<FiPlus />}
                 onClick={openAppointmentModal}
@@ -931,7 +931,7 @@ export default function AdminPage() {
                       >
                         <Flex justify="space-between" align="center" mb={2}>
                           <HStack spacing={2}>
-                            <Avatar size="xs" name={apt.professionalName} bg="brand.500" color="black" />
+                            <Avatar size="xs" name={apt.professionalName} bg="purple.500" color="white" />
                             <Text fontWeight="700" fontSize="sm" color="white">
                               {apt.customerName}
                             </Text>
@@ -1061,7 +1061,7 @@ export default function AdminPage() {
                             </Td>
                             <Td>
                               <HStack spacing={2}>
-                                <Avatar size="xs" name={apt.professionalName} bg="brand.500" color="black" />
+                                <Avatar size="xs" name={apt.professionalName} bg="purple.500" color="white" />
                                 <Text>{apt.professionalName}</Text>
                               </HStack>
                             </Td>
@@ -1171,8 +1171,8 @@ export default function AdminPage() {
                       setItemsPerPage(newVal);
                       setCurrentPage(1);
                     }}
-                    colorScheme="yellow"
-                    accentColor="#d9a647"
+                    colorScheme="purple"
+                    accentColor="#9F7AEA"
                     itemLabel="clientes"
                   />
                 </>
@@ -1340,9 +1340,9 @@ export default function AdminPage() {
                           flex={1}
                           borderRadius="lg"
                           variant={filterPeriod === period ? 'solid' : 'ghost'}
-                          colorScheme="yellow"
-                          bg={filterPeriod === period ? 'brand.500' : 'transparent'}
-                          color={filterPeriod === period ? 'black' : 'gray.400'}
+                          colorScheme="purple"
+                          bg={filterPeriod === period ? 'purple.500' : 'transparent'}
+                          color={filterPeriod === period ? 'white' : 'gray.400'}
                           onClick={() => setFilterPeriod(period)}
                           textTransform="capitalize"
                           fontSize="2xs"
@@ -1386,11 +1386,11 @@ export default function AdminPage() {
                     <Text fontSize="2xs" fontWeight="700" color="gray.400" textTransform="uppercase">
                       Receita Barbearia
                     </Text>
-                    <Box p={1.5} borderRadius="lg" bg="blue.500" color="white">
+                    <Box p={1.5} borderRadius="lg" bg="purple.500" color="white">
                       <FiScissors size={14} />
                     </Box>
                   </HStack>
-                  <Heading size={{ base: 'lg', md: 'xl' }} mt={2} color="blue.400" fontWeight="900">
+                  <Heading size={{ base: 'lg', md: 'xl' }} mt={2} color="purple.400" fontWeight="900">
                     R$ {metrics.barberTotal.toFixed(2).replace('.', ',')}
                   </Heading>
                   <Text fontSize="2xs" color="gray.500" mt={1}>
@@ -1472,7 +1472,7 @@ export default function AdminPage() {
                       borderColor={borderColor}
                     >
                       <HStack spacing={3} mb={3}>
-                        <Avatar size="sm" name={b.name} src={b.avatar} bg="brand.500" color="black" />
+                        <Avatar size="sm" name={b.name} src={b.avatar} bg="purple.500" color="white" />
                         <Box>
                           <Text fontWeight="700" fontSize="sm" color="white">
                             {b.name}
@@ -1683,7 +1683,7 @@ export default function AdminPage() {
             >
               <Box>
                 <HStack spacing={2} mb={1}>
-                  <Badge colorScheme="yellow" px={2} py={0.5} borderRadius="md" fontSize="2xs" fontWeight="800">
+                  <Badge colorScheme="purple" px={2} py={0.5} borderRadius="md" fontSize="2xs" fontWeight="800">
                     GESTÃO & CADASTROS
                   </Badge>
                   <Text fontSize="2xs" color="gray.400">
@@ -1702,9 +1702,9 @@ export default function AdminPage() {
               {cadastrosSubTab === 'servicos' && (
                 <Button
                   size="sm"
-                  bg="brand.500"
-                  color="black"
-                  _hover={{ bg: 'brand.400' }}
+                  bg="purple.500"
+                  color="white"
+                  _hover={{ bg: 'purple.400' }}
                   borderRadius="xl"
                   leftIcon={<FiPlus />}
                   onClick={openServiceModal}
@@ -1732,9 +1732,9 @@ export default function AdminPage() {
               {cadastrosSubTab === 'barbeiros' && (
                 <Button
                   size="sm"
-                  bg="brand.500"
-                  color="black"
-                  _hover={{ bg: 'brand.400' }}
+                  bg="purple.500"
+                  color="white"
+                  _hover={{ bg: 'purple.400' }}
                   borderRadius="xl"
                   leftIcon={<FiPlus />}
                   onClick={openProfessionalModal}
@@ -1761,9 +1761,9 @@ export default function AdminPage() {
                 size="sm"
                 borderRadius="xl"
                 variant={cadastrosSubTab === 'servicos' ? 'solid' : 'outline'}
-                colorScheme="yellow"
-                bg={cadastrosSubTab === 'servicos' ? 'brand.500' : 'transparent'}
-                color={cadastrosSubTab === 'servicos' ? 'black' : 'gray.300'}
+                colorScheme="purple"
+                bg={cadastrosSubTab === 'servicos' ? 'purple.500' : 'transparent'}
+                color={cadastrosSubTab === 'servicos' ? 'white' : 'gray.300'}
                 onClick={() => setCadastrosSubTab('servicos')}
                 leftIcon={<FiLayers />}
                 fontSize="xs"
@@ -1791,9 +1791,9 @@ export default function AdminPage() {
                 size="sm"
                 borderRadius="xl"
                 variant={cadastrosSubTab === 'barbeiros' ? 'solid' : 'outline'}
-                colorScheme="yellow"
-                bg={cadastrosSubTab === 'barbeiros' ? 'brand.500' : 'transparent'}
-                color={cadastrosSubTab === 'barbeiros' ? 'black' : 'gray.300'}
+                colorScheme="purple"
+                bg={cadastrosSubTab === 'barbeiros' ? 'purple.500' : 'transparent'}
+                color={cadastrosSubTab === 'barbeiros' ? 'white' : 'gray.300'}
                 onClick={() => setCadastrosSubTab('barbeiros')}
                 leftIcon={<FiUsers />}
                 fontSize="xs"
@@ -2287,7 +2287,7 @@ export default function AdminPage() {
             <Button variant="ghost" onClick={closeAppointmentModal}>
               Cancelar
             </Button>
-            <Button bg="brand.500" color="black" _hover={{ bg: 'brand.400' }} onClick={handleCreateAppointment}>
+            <Button bg="purple.500" color="white" _hover={{ bg: 'purple.400' }} onClick={handleCreateAppointment}>
               Criar Agendamento
             </Button>
           </ModalFooter>
@@ -2353,7 +2353,7 @@ export default function AdminPage() {
             <Button variant="ghost" onClick={closeProfessionalModal}>
               Cancelar
             </Button>
-            <Button bg="brand.500" color="black" _hover={{ bg: 'brand.400' }} onClick={handleCreateProfessional}>
+            <Button bg="purple.500" color="white" _hover={{ bg: 'purple.400' }} onClick={handleCreateProfessional}>
               Adicionar Profissional
             </Button>
           </ModalFooter>
@@ -2453,7 +2453,7 @@ export default function AdminPage() {
             <Button variant="ghost" onClick={closeServiceModal}>
               Cancelar
             </Button>
-            <Button bg="brand.500" color="black" _hover={{ bg: 'brand.400' }} onClick={handleCreateService}>
+            <Button bg="purple.500" color="white" _hover={{ bg: 'purple.400' }} onClick={handleCreateService}>
               Salvar Serviço
             </Button>
           </ModalFooter>
@@ -2473,7 +2473,7 @@ export default function AdminPage() {
               <VStack spacing={4} align="stretch">
                 <Box bg="#0b0d13" p={3} borderRadius="xl" border="1px solid" borderColor={borderColor} fontSize="xs">
                   <Text color="gray.400">Cliente: <strong style={{ color: '#fff' }}>{activeSchedulingApt.customerName}</strong></Text>
-                  <Text color="gray.400">Serviço: <strong style={{ color: '#d9a647' }}>{activeSchedulingApt.serviceName}</strong></Text>
+                  <Text color="gray.400">Serviço: <strong style={{ color: '#9F7AEA' }}>{activeSchedulingApt.serviceName}</strong></Text>
                   <Text color="gray.400">Barbeiro: <strong style={{ color: '#fff' }}>{activeSchedulingApt.professionalName}</strong></Text>
                   <Text color="gray.400">Data sugerida: <strong style={{ color: '#fff' }}>{activeSchedulingApt.date.split('-').reverse().join('/')}</strong> (Turno: {activeSchedulingApt.shift})</Text>
                   {activeSchedulingApt.customerPhone && (

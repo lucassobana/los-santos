@@ -20,6 +20,18 @@ const colors = {
     800: '#5c3917',
     900: '#3a220d',
   },
+  pistachio: {
+    50: '#f4f9ee',
+    100: '#e4f1d5',
+    200: '#cce5af',
+    300: '#b1d684',
+    400: '#98c75e', // Verde pistache luminoso para fundo escuro
+    500: '#84b847', // Verde pistache principal
+    600: '#6a9636',
+    700: '#51732a',
+    800: '#3c5520',
+    900: '#273815',
+  },
   dark: {
     bg: '#0b0d13',
     surface: '#12151e',
@@ -28,9 +40,9 @@ const colors = {
     hover: '#1d222e',
   },
   accent: {
-    barber: '#3182ce',
+    barber: '#9F7AEA',
     clothing: '#d9a647',
-    manicure: '#ed64a6',
+    manicure: '#98c75e',
   },
 };
 

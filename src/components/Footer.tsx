@@ -8,6 +8,7 @@ import {
   HStack,
   Flex,
   Badge,
+  Image,
 } from '@chakra-ui/react';
 import Link from 'next/link';
 
@@ -29,28 +30,24 @@ export default function Footer() {
           gap={6}
         >
           <Box>
-            <Flex align="center" gap={2}>
-              <Box
-                w={6}
-                h={6}
+            <Flex align="center" gap={3}>
+              <Image
+                src="/logo.jpg"
+                alt="Los Santos House"
+                h="42px"
+                w="auto"
+                objectFit="contain"
                 borderRadius="md"
-                bgGradient="linear(to-br, brand.400, brand.600)"
-                display="flex"
-                alignItems="center"
-                justifyContent="center"
-                fontWeight="900"
-                color="black"
-                fontSize="xs"
-              >
-                LS
+              />
+              <Box>
+                <Text fontWeight="800" letterSpacing="wider" color="white">
+                  LOS SANTOS HOUSE
+                </Text>
+                <Text fontSize="xs" color="gray.400" mt={0.5}>
+                  Moda Streetwear • Barbearia Clássica & Moderna • Manicure Especializada
+                </Text>
               </Box>
-              <Text fontWeight="800" letterSpacing="wider" color="white">
-                LOS SANTOS
-              </Text>
             </Flex>
-            <Text fontSize="xs" color="gray.400" mt={1}>
-              Moda Streetwear • Barbearia Clássica & Moderna • Manicure Especializada
-            </Text>
           </Box>
 
           <HStack spacing={{ base: 4, sm: 6 }} fontSize="sm" color="gray.400" wrap="wrap">

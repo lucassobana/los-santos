@@ -167,11 +167,11 @@ export default function Pagination({
               borderRadius="lg"
               variant={isActive ? 'solid' : 'outline'}
               bg={isActive ? accentColor : 'transparent'}
-              color={isActive ? (colorScheme === 'pink' ? 'white' : 'black') : 'gray.300'}
+              color={isActive ? (colorScheme === 'purple' ? 'white' : 'black') : 'gray.300'}
               borderColor={isActive ? accentColor : borderColor}
               _hover={{
                 bg: isActive ? accentColor : 'whiteAlpha.100',
-                color: isActive ? (colorScheme === 'pink' ? 'white' : 'black') : 'white',
+                color: isActive ? (colorScheme === 'purple' ? 'white' : 'black') : 'white',
               }}
               onClick={() => onPageChange(p)}
             >
