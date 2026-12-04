@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
     '127.0.0.1',
     '127.0.0.1:3000',
   ],
+  experimental: {
+    agentUpgrade: 'security',
+  },
 };
 
 export default nextConfig;
