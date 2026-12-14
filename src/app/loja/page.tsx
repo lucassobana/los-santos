@@ -174,7 +174,7 @@ export default function LojaPage() {
               return (
                 <Button
                   key={cat}
-                  size="sm"
+                  size={{ base: 'xs', sm: 'sm' }}
                   borderRadius="full"
                   variant={isSelected ? 'solid' : 'ghost'}
                   bg={isSelected ? 'brand.500' : 'transparent'}
@@ -186,6 +186,7 @@ export default function LojaPage() {
                   }}
                   onClick={() => setSelectedCategory(cat)}
                   flexShrink={0}
+                  whiteSpace="nowrap"
                   fontSize="xs"
                 >
                   {cat}

@@ -561,7 +561,12 @@ export default function AdminCalendarView({
         </HStack>
 
         {/* Filtros e Modos de Visualização */}
-        <HStack spacing={3} flexWrap="wrap" w={{ base: '100%', md: 'auto' }}>
+        <Flex
+          gap={2}
+          flexWrap="wrap"
+          align="center"
+          w={{ base: '100%', md: 'auto' }}
+        >
           {/* Filtro por Profissional */}
           <Select
             size="sm"
@@ -583,9 +588,17 @@ export default function AdminCalendarView({
           </Select>
 
           {/* Alternador Mensal / Horários do Dia */}
-          <HStack bg="#0b0d13" p={1} borderRadius="xl" border="1px solid" borderColor={borderColor}>
+          <HStack
+            bg="#0b0d13"
+            p={1}
+            borderRadius="xl"
+            border="1px solid"
+            borderColor={borderColor}
+            flex={{ base: 1, sm: 'initial' }}
+          >
             <Button
               size="xs"
+              flex={{ base: 1, sm: 'initial' }}
               borderRadius="lg"
               variant={viewMode === 'mes' ? 'solid' : 'ghost'}
               bg={viewMode === 'mes' ? themeAccent : 'transparent'}
@@ -598,6 +611,7 @@ export default function AdminCalendarView({
             </Button>
             <Button
               size="xs"
+              flex={{ base: 1, sm: 'initial' }}
               borderRadius="lg"
               variant={viewMode === 'horarios' ? 'solid' : 'ghost'}
               bg={viewMode === 'horarios' ? themeAccent : 'transparent'}
@@ -613,7 +627,8 @@ export default function AdminCalendarView({
           {/* Botão Novo Agendamento */}
           {onOpenNewAppointmentModal && (
             <Button
-              size="sm"
+              size={{ base: 'xs', sm: 'sm' }}
+              h={{ base: '32px', sm: '32px' }}
               bg={themeAccent}
               color="black"
               fontWeight="700"
@@ -625,7 +640,7 @@ export default function AdminCalendarView({
               Novo
             </Button>
           )}
-        </HStack>
+        </Flex>
       </Flex>
 
       {/* Conteúdo Principal: Modo Mês OU Modo Grade Diária */}
@@ -939,9 +954,10 @@ export default function AdminCalendarView({
               )}
             </Box>
 
-            <HStack spacing={2}>
+            <HStack spacing={2} w={{ base: '100%', sm: 'auto' }}>
               <Button
-                size="sm"
+                size={{ base: 'xs', sm: 'sm' }}
+                flex={{ base: 1, sm: 'initial' }}
                 variant="outline"
                 borderColor={borderColor}
                 color="gray.300"
@@ -955,7 +971,8 @@ export default function AdminCalendarView({
                 Dia Anterior
               </Button>
               <Button
-                size="sm"
+                size={{ base: 'xs', sm: 'sm' }}
+                flex={{ base: 1, sm: 'initial' }}
                 variant="outline"
                 borderColor={borderColor}
                 color="gray.300"

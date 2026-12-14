@@ -798,7 +798,8 @@ export default function AdminPage() {
               </Box>
 
               <Button
-                size="sm"
+                size={{ base: 'xs', sm: 'sm' }}
+                w={{ base: '100%', sm: 'auto' }}
                 bg="purple.500"
                 color="white"
                 _hover={{ bg: 'purple.400' }}
@@ -1336,7 +1337,7 @@ export default function AdminPage() {
                       {(['semanal', 'mensal', 'anual', 'geral'] as const).map((period) => (
                         <Button
                           key={period}
-                          size="sm"
+                          size={{ base: 'xs', sm: 'sm' }}
                           flex={1}
                           borderRadius="lg"
                           variant={filterPeriod === period ? 'solid' : 'ghost'}
@@ -1758,7 +1759,9 @@ export default function AdminPage() {
               }}
             >
               <Button
-                size="sm"
+                size={{ base: 'xs', sm: 'sm' }}
+                flexShrink={0}
+                whiteSpace="nowrap"
                 borderRadius="xl"
                 variant={cadastrosSubTab === 'servicos' ? 'solid' : 'outline'}
                 colorScheme="purple"
@@ -1773,7 +1776,9 @@ export default function AdminPage() {
               </Button>
 
               <Button
-                size="sm"
+                size={{ base: 'xs', sm: 'sm' }}
+                flexShrink={0}
+                whiteSpace="nowrap"
                 borderRadius="xl"
                 variant={cadastrosSubTab === 'roupas' ? 'solid' : 'outline'}
                 colorScheme="yellow"
@@ -1788,7 +1793,9 @@ export default function AdminPage() {
               </Button>
 
               <Button
-                size="sm"
+                size={{ base: 'xs', sm: 'sm' }}
+                flexShrink={0}
+                whiteSpace="nowrap"
                 borderRadius="xl"
                 variant={cadastrosSubTab === 'barbeiros' ? 'solid' : 'outline'}
                 colorScheme="purple"
@@ -2121,11 +2128,11 @@ export default function AdminPage() {
               </FormControl>
             </VStack>
           </ModalBody>
-          <ModalFooter gap={2}>
-            <Button variant="ghost" onClick={closeProductModal}>
+          <ModalFooter gap={2} flexDirection={{ base: 'column-reverse', sm: 'row' }}>
+            <Button variant="ghost" size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} onClick={closeProductModal}>
               Cancelar
             </Button>
-            <Button bg="brand.500" color="black" _hover={{ bg: 'brand.400' }} onClick={handleCreateProduct}>
+            <Button size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} bg="brand.500" color="black" _hover={{ bg: 'brand.400' }} onClick={handleCreateProduct}>
               Salvar Peça
             </Button>
           </ModalFooter>
@@ -2176,11 +2183,11 @@ export default function AdminPage() {
               </FormControl>
             </VStack>
           </ModalBody>
-          <ModalFooter gap={2}>
-            <Button variant="ghost" onClick={closeSaleModal}>
+          <ModalFooter gap={2} flexDirection={{ base: 'column-reverse', sm: 'row' }}>
+            <Button variant="ghost" size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} onClick={closeSaleModal}>
               Cancelar
             </Button>
-            <Button bg="brand.500" color="black" _hover={{ bg: 'brand.400' }} onClick={handleCreateSale}>
+            <Button size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} bg="brand.500" color="black" _hover={{ bg: 'brand.400' }} onClick={handleCreateSale}>
               Confirmar Venda
             </Button>
           </ModalFooter>
@@ -2283,11 +2290,11 @@ export default function AdminPage() {
               </FormControl>
             </VStack>
           </ModalBody>
-          <ModalFooter gap={2}>
-            <Button variant="ghost" onClick={closeAppointmentModal}>
+          <ModalFooter gap={2} flexDirection={{ base: 'column-reverse', sm: 'row' }}>
+            <Button variant="ghost" size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} onClick={closeAppointmentModal}>
               Cancelar
             </Button>
-            <Button bg="purple.500" color="white" _hover={{ bg: 'purple.400' }} onClick={handleCreateAppointment}>
+            <Button size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} bg="purple.500" color="white" _hover={{ bg: 'purple.400' }} onClick={handleCreateAppointment}>
               Criar Agendamento
             </Button>
           </ModalFooter>
@@ -2349,11 +2356,11 @@ export default function AdminPage() {
               />
             </VStack>
           </ModalBody>
-          <ModalFooter gap={2}>
-            <Button variant="ghost" onClick={closeProfessionalModal}>
+          <ModalFooter gap={2} flexDirection={{ base: 'column-reverse', sm: 'row' }}>
+            <Button variant="ghost" size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} onClick={closeProfessionalModal}>
               Cancelar
             </Button>
-            <Button bg="purple.500" color="white" _hover={{ bg: 'purple.400' }} onClick={handleCreateProfessional}>
+            <Button size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} bg="purple.500" color="white" _hover={{ bg: 'purple.400' }} onClick={handleCreateProfessional}>
               Adicionar Profissional
             </Button>
           </ModalFooter>
@@ -2449,11 +2456,11 @@ export default function AdminPage() {
               </FormControl>
             </VStack>
           </ModalBody>
-          <ModalFooter gap={2}>
-            <Button variant="ghost" onClick={closeServiceModal}>
+          <ModalFooter gap={2} flexDirection={{ base: 'column-reverse', sm: 'row' }}>
+            <Button variant="ghost" size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} onClick={closeServiceModal}>
               Cancelar
             </Button>
-            <Button bg="purple.500" color="white" _hover={{ bg: 'purple.400' }} onClick={handleCreateService}>
+            <Button size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} bg="purple.500" color="white" _hover={{ bg: 'purple.400' }} onClick={handleCreateService}>
               Salvar Serviço
             </Button>
           </ModalFooter>
@@ -2524,12 +2531,13 @@ export default function AdminPage() {
               </VStack>
             )}
           </ModalBody>
-          <ModalFooter gap={2} flexWrap="wrap">
-            <Button variant="ghost" size="sm" onClick={closeScheduleModal}>
+          <ModalFooter gap={2} flexDirection={{ base: 'column-reverse', sm: 'row' }} flexWrap="wrap">
+            <Button variant="ghost" size="sm" w={{ base: '100%', sm: 'auto' }} onClick={closeScheduleModal}>
               Cancelar
             </Button>
             <Button
               size="sm"
+              w={{ base: '100%', sm: 'auto' }}
               colorScheme="purple"
               variant="outline"
               onClick={() => handleConfirmSchedule(false)}
@@ -2538,6 +2546,7 @@ export default function AdminPage() {
             </Button>
             <Button
               size="sm"
+              w={{ base: '100%', sm: 'auto' }}
               bg="#25D366"
               color="white"
               _hover={{ bg: '#1ebc57' }}

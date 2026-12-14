@@ -779,7 +779,8 @@ export default function AdminManicurePage() {
               </Box>
 
               <Button
-                size="sm"
+                size={{ base: 'xs', sm: 'sm' }}
+                w={{ base: '100%', sm: 'auto' }}
                 bg="pistachio.500"
                 color="black"
                 _hover={{ bg: 'pistachio.400' }}
@@ -1317,7 +1318,7 @@ export default function AdminManicurePage() {
                       {(['semanal', 'mensal', 'anual', 'geral'] as const).map((period) => (
                         <Button
                           key={period}
-                          size="sm"
+                          size={{ base: 'xs', sm: 'sm' }}
                           flex={1}
                           borderRadius="lg"
                           variant={filterPeriod === period ? 'solid' : 'ghost'}
@@ -1668,7 +1669,9 @@ export default function AdminManicurePage() {
               }}
             >
               <Button
-                size="sm"
+                size={{ base: 'xs', sm: 'sm' }}
+                flexShrink={0}
+                whiteSpace="nowrap"
                 borderRadius="xl"
                 variant={cadastrosSubTab === 'procedimentos' ? 'solid' : 'outline'}
                 colorScheme="pistachio"
@@ -1683,7 +1686,9 @@ export default function AdminManicurePage() {
               </Button>
 
               <Button
-                size="sm"
+                size={{ base: 'xs', sm: 'sm' }}
+                flexShrink={0}
+                whiteSpace="nowrap"
                 borderRadius="xl"
                 variant={cadastrosSubTab === 'produtos' ? 'solid' : 'outline'}
                 colorScheme="pistachio"
@@ -1698,7 +1703,9 @@ export default function AdminManicurePage() {
               </Button>
 
               <Button
-                size="sm"
+                size={{ base: 'xs', sm: 'sm' }}
+                flexShrink={0}
+                whiteSpace="nowrap"
                 borderRadius="xl"
                 variant={cadastrosSubTab === 'manicures' ? 'solid' : 'outline'}
                 colorScheme="pistachio"
@@ -2043,11 +2050,11 @@ export default function AdminManicurePage() {
               </FormControl>
             </VStack>
           </ModalBody>
-          <ModalFooter gap={2}>
-            <Button variant="ghost" onClick={closeAptModal}>
+          <ModalFooter gap={2} flexDirection={{ base: 'column-reverse', sm: 'row' }}>
+            <Button variant="ghost" size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} onClick={closeAptModal}>
               Cancelar
             </Button>
-            <Button bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateAppointment}>
+            <Button size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateAppointment}>
               Criar Agendamento
             </Button>
           </ModalFooter>
@@ -2098,11 +2105,11 @@ export default function AdminManicurePage() {
               </FormControl>
             </VStack>
           </ModalBody>
-          <ModalFooter gap={2}>
-            <Button variant="ghost" onClick={closeSaleModal}>
+          <ModalFooter gap={2} flexDirection={{ base: 'column-reverse', sm: 'row' }}>
+            <Button variant="ghost" size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} onClick={closeSaleModal}>
               Cancelar
             </Button>
-            <Button bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateSale}>
+            <Button size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateSale}>
               Confirmar Venda
             </Button>
           </ModalFooter>
@@ -2151,11 +2158,11 @@ export default function AdminManicurePage() {
               />
             </VStack>
           </ModalBody>
-          <ModalFooter gap={2}>
-            <Button variant="ghost" onClick={closeManicureModal}>
+          <ModalFooter gap={2} flexDirection={{ base: 'column-reverse', sm: 'row' }}>
+            <Button variant="ghost" size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} onClick={closeManicureModal}>
               Cancelar
             </Button>
-            <Button bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateManicure}>
+            <Button size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateManicure}>
               Adicionar Manicure
             </Button>
           </ModalFooter>
@@ -2237,11 +2244,11 @@ export default function AdminManicurePage() {
               </FormControl>
             </VStack>
           </ModalBody>
-          <ModalFooter gap={2}>
-            <Button variant="ghost" onClick={closeServiceModal}>
+          <ModalFooter gap={2} flexDirection={{ base: 'column-reverse', sm: 'row' }}>
+            <Button variant="ghost" size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} onClick={closeServiceModal}>
               Cancelar
             </Button>
-            <Button bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateService}>
+            <Button size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateService}>
               Salvar Procedimento
             </Button>
           </ModalFooter>
@@ -2319,11 +2326,11 @@ export default function AdminManicurePage() {
               </FormControl>
             </VStack>
           </ModalBody>
-          <ModalFooter gap={2}>
-            <Button variant="ghost" onClick={closeProductModal}>
+          <ModalFooter gap={2} flexDirection={{ base: 'column-reverse', sm: 'row' }}>
+            <Button variant="ghost" size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} onClick={closeProductModal}>
               Cancelar
             </Button>
-            <Button bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateProduct}>
+            <Button size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateProduct}>
               Salvar Produto
             </Button>
           </ModalFooter>
@@ -2394,13 +2401,14 @@ export default function AdminManicurePage() {
               </VStack>
             )}
           </ModalBody>
-          <ModalFooter gap={2} flexWrap="wrap">
-            <Button variant="ghost" size="sm" onClick={closeScheduleModal}>
+          <ModalFooter gap={2} flexDirection={{ base: 'column-reverse', sm: 'row' }} flexWrap="wrap">
+            <Button variant="ghost" size="sm" w={{ base: '100%', sm: 'auto' }} onClick={closeScheduleModal}>
               Cancelar
             </Button>
             <Button
               size="sm"
-              colorScheme="purple"
+              w={{ base: '100%', sm: 'auto' }}
+              colorScheme="pistachio"
               variant="outline"
               onClick={() => handleConfirmSchedule(false)}
             >
@@ -2408,6 +2416,7 @@ export default function AdminManicurePage() {
             </Button>
             <Button
               size="sm"
+              w={{ base: '100%', sm: 'auto' }}
               bg="#25D366"
               color="white"
               _hover={{ bg: '#1ebc57' }}

@@ -584,13 +584,14 @@ export default function BarbeariaPage() {
               <Button
                 mt={5}
                 w="100%"
-                size="lg"
+                size={{ base: 'md', sm: 'lg' }}
+                fontSize={{ base: 'sm', sm: 'md' }}
                 bg="#25D366"
                 color="white"
                 borderRadius="xl"
                 fontWeight="700"
                 isLoading={isSubmitting}
-                leftIcon={<FaWhatsapp size={20} />}
+                leftIcon={<FaWhatsapp size={18} />}
                 _hover={{
                   bg: '#1ebc57',
                   transform: 'translateY(-2px)',
@@ -680,6 +681,10 @@ export default function BarbeariaPage() {
                   color="#25D366"
                   _hover={{ bg: 'whiteAlpha.100' }}
                   leftIcon={<FaWhatsapp />}
+                  whiteSpace="normal"
+                  textAlign="center"
+                  h="auto"
+                  py={1.5}
                   onClick={() => pendingBooking?.url && window.open(pendingBooking.url, '_blank')}
                 >
                   Não abriu? Clique para reabrir o WhatsApp
@@ -691,22 +696,23 @@ export default function BarbeariaPage() {
           <ModalFooter pb={6} pt={2} display="flex" flexDirection="column" gap={2}>
             <Button
               w="100%"
-              size="lg"
+              size={{ base: 'md', sm: 'lg' }}
               bg="#25D366"
               color="white"
               fontWeight="700"
-              fontSize="sm"
+              fontSize={{ base: 'xs', sm: 'sm' }}
+              px={4}
               borderRadius="xl"
               _hover={{ bg: '#1ebc57', transform: 'translateY(-1px)' }}
               isLoading={isRegistering}
-              leftIcon={<FiCheck size={18} />}
+              leftIcon={<FiCheck size={16} />}
               onClick={handleConfirmSent}
             >
               Sim, já enviei a mensagem!
             </Button>
             <Button
               w="100%"
-              size="md"
+              size={{ base: 'sm', sm: 'md' }}
               variant="ghost"
               color="gray.400"
               borderRadius="xl"

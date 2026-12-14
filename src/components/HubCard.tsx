@@ -122,7 +122,9 @@ export default function HubCard({
         <Link href={href} style={{ width: '100%' }}>
           <Button
             w="100%"
-            size={{ base: 'md', md: 'lg' }}
+            size={{ base: 'sm', sm: 'md', md: 'lg' }}
+            fontSize={{ base: 'sm', md: 'md' }}
+            h={{ base: '42px', md: '48px' }}
             bgGradient={gradient}
             color="white"
             rightIcon={<FiArrowRight />}

@@ -287,9 +287,10 @@ export default function CartDrawer() {
             </Flex>
 
             <Button
-              leftIcon={<FaWhatsapp size={20} />}
+              leftIcon={<FaWhatsapp size={18} />}
               w="100%"
-              size="lg"
+              size={{ base: 'md', sm: 'lg' }}
+              fontSize={{ base: 'sm', sm: 'md' }}
               bg="#25D366"
               color="white"
               borderRadius="xl"
