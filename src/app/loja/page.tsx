@@ -15,16 +15,18 @@ import {
   Badge,
   Flex,
   Select,
+  Spinner,
+  Center,
 } from '@chakra-ui/react';
 import { FiSearch, FiShoppingBag } from 'react-icons/fi';
 import ProductCard from '@/components/ProductCard';
 import { Product } from '@/types';
-import { INITIAL_PRODUCTS } from '@/lib/mockData';
 import { useCart } from '@/context/CartContext';
 import { getDbProducts } from '@/services/db';
 
 export default function LojaPage() {
-  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
   const [selectedCategory, setSelectedCategory] = useState<string>('Todas');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<string>('relevance');
@@ -32,8 +34,12 @@ export default function LojaPage() {
 
   useEffect(() => {
     async function loadProducts() {
-      const data = await getDbProducts('roupas');
-      setProducts(data);
+      try {
+        const data = await getDbProducts('roupas');
+        setProducts(data.filter((p) => p.inStock !== false));
+      } finally {
+        setIsLoading(false);
+      }
     }
     loadProducts();
   }, []);
@@ -221,7 +227,28 @@ export default function LojaPage() {
         </Flex>
 
         {/* Grid de Produtos */}
-        {filteredProducts.length === 0 ? (
+        {isLoading ? (
+          <Center py={16}>
+            <Spinner size="lg" color="brand.500" thickness="3px" />
+          </Center>
+        ) : products.length === 0 ? (
+          <Box
+            textAlign="center"
+            py={14}
+            px={4}
+            borderRadius="2xl"
+            border="1px dashed"
+            borderColor={borderColor}
+            my={6}
+          >
+            <Text fontSize="md" fontWeight="600" color="gray.300">
+              Nenhuma peça cadastrada no catálogo no momento
+            </Text>
+            <Text fontSize="xs" color="gray.500" mt={1}>
+              Em breve novas peças estarão disponíveis por aqui.
+            </Text>
+          </Box>
+        ) : filteredProducts.length === 0 ? (
           <Box
             textAlign="center"
             py={14}

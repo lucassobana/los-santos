@@ -77,7 +77,7 @@ import {
   createDbService,
   deleteDbService,
   getDbProducts,
-  createDbProduct,
+  createDbProductWithResult,
   toggleDbProductStock,
   deleteDbProduct,
   getDbOrders,
@@ -121,11 +121,6 @@ export default function AdminManicurePage() {
         // Filtra pedidos de manicure (esmaltes, tratamentos, vendas avulsas de manicure)
         const manicureOrders = ords.filter(isManicureOrder);
 
-        // Filtra produtos relacionados a unhas/esmaltes
-        const manicureProducts = prods.filter((p) =>
-          ['Esmaltes', 'Unhas', 'Cuidados', 'Manicure', 'Acessórios'].includes(p.category)
-        );
-
         setAppointments(manicureApts);
         setProfessionals(manicureProfs);
         if (manicureProfs.length > 0) {
@@ -134,32 +129,7 @@ export default function AdminManicurePage() {
         setServices(
           manicureServicesList.length > 0 ? manicureServicesList : INITIAL_MANICURE_SERVICES
         );
-        setProducts(
-          manicureProducts.length > 0
-            ? manicureProducts
-            : [
-                {
-                  id: 'prod-esmalte-1',
-                  name: 'Kit Esmalte Gel Red Diamond + Top Coat',
-                  price: 49.9,
-                  category: 'Esmaltes',
-                  description: 'Brilho espelhado e secagem rápida em cabine LED.',
-                  image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=800',
-                  sizes: ['10ml'],
-                  inStock: true,
-                },
-                {
-                  id: 'prod-esmalte-2',
-                  name: 'Óleo Nutritivo de Cutículas com Vitaminas',
-                  price: 29.9,
-                  category: 'Cuidados',
-                  description: 'Hidratação profunda para cutículas perfeitas e unhas resistentes.',
-                  image: 'https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=800',
-                  sizes: ['15ml'],
-                  inStock: true,
-                },
-              ]
-        );
+        setProducts(prods);
         setOrders(manicureOrders);
       } catch (err) {
         console.warn('Erro ao carregar dados da manicure:', err);
@@ -237,11 +207,11 @@ export default function AdminManicurePage() {
 
   const [newProductName, setNewProductName] = useState('');
   const [newProductCategory, setNewProductCategory] = useState('Esmaltes');
-  const [newProductPrice, setNewProductPrice] = useState('45.00');
+  const [newProductPrice, setNewProductPrice] = useState('');
   const [newProductDescription, setNewProductDescription] = useState('');
-  const [newProductImage, setNewProductImage] = useState(
-    'https://images.unsplash.com/photo-1632345031435-8727f6897d53?w=800'
-  );
+  const [newProductImage, setNewProductImage] = useState('');
+  const [isSavingProduct, setIsSavingProduct] = useState(false);
+  const [isUploadingProductImage, setIsUploadingProductImage] = useState(false);
 
   const [saleCustomer, setSaleCustomer] = useState('');
   const [saleProductItem, setSaleProductItem] = useState('');
@@ -624,30 +594,61 @@ export default function AdminManicurePage() {
 
   // Produtos de Manicure (Esmaltes, Cuidados)
   const handleCreateProduct = async () => {
-    if (!newProductName.trim() || !newProductPrice) {
+    if (isSavingProduct || isUploadingProductImage) return;
+
+    const cleanedPrice = newProductPrice.replace(/R\$/gi, '').replace(/\s+/g, '').trim();
+    const parsedPrice =
+      cleanedPrice.includes('.') && cleanedPrice.includes(',')
+        ? parseFloat(cleanedPrice.replace(/\./g, '').replace(',', '.'))
+        : parseFloat(cleanedPrice.replace(',', '.'));
+
+    if (!newProductName.trim() || Number.isNaN(parsedPrice) || parsedPrice < 0) {
       toast({
         title: 'Preencha os campos',
-        description: 'Nome e valor do produto são obrigatórios.',
+        description: 'Nome e valor válido do produto são obrigatórios.',
         status: 'warning',
       });
       return;
     }
 
-    const created = await createDbProduct({
-      name: newProductName,
-      price: parseFloat(newProductPrice.replace(',', '.')) || 0,
-      category: newProductCategory,
-      description: newProductDescription,
-      image: newProductImage,
-      sizes: ['Único'],
-      inStock: true,
-    });
+    if (!newProductImage.trim()) {
+      toast({
+        title: 'Adicione uma foto',
+        description: 'Faça upload da foto do produto ou informe uma URL de imagem.',
+        status: 'warning',
+      });
+      return;
+    }
 
-    if (created) {
+    try {
+      setIsSavingProduct(true);
+      const { product: created, error } = await createDbProductWithResult({
+        name: newProductName.trim(),
+        price: parsedPrice,
+        category: newProductCategory,
+        description: newProductDescription.trim(),
+        image: newProductImage.trim(),
+        sizes: ['Único'],
+        inStock: true,
+      });
+
+      if (!created) {
+        toast({
+          title: 'Erro ao cadastrar produto',
+          description: error || 'Não foi possível salvar o produto no banco de dados.',
+          status: 'error',
+          duration: 5000,
+          isClosable: true,
+        });
+        return;
+      }
+
       setProducts((prev) => [created, ...prev]);
       closeProductModal();
       setNewProductName('');
+      setNewProductPrice('');
       setNewProductDescription('');
+      setNewProductImage('');
 
       toast({
         title: 'Produto adicionado!',
@@ -655,13 +656,25 @@ export default function AdminManicurePage() {
         status: 'success',
         duration: 3000,
       });
+    } finally {
+      setIsSavingProduct(false);
     }
   };
 
   const handleToggleProductStock = async (id: string, currentStock: boolean) => {
-    await toggleDbProductStock(id, !currentStock);
+    const nextStock = !currentStock;
+    const ok = await toggleDbProductStock(id, nextStock);
+    if (!ok) {
+      toast({
+        title: 'Erro ao atualizar estoque',
+        description: 'Não foi possível salvar a alteração no banco de dados.',
+        status: 'error',
+        duration: 3000,
+      });
+      return;
+    }
     setProducts((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, inStock: !currentStock } : p))
+      prev.map((p) => (p.id === id ? { ...p, inStock: nextStock } : p))
     );
     toast({
       title: 'Estoque atualizado',
@@ -671,7 +684,16 @@ export default function AdminManicurePage() {
   };
 
   const handleDeleteProduct = async (id: string) => {
-    await deleteDbProduct(id);
+    const ok = await deleteDbProduct(id);
+    if (!ok) {
+      toast({
+        title: 'Erro ao excluir produto',
+        description: 'Não foi possível remover o produto do banco de dados.',
+        status: 'error',
+        duration: 3000,
+      });
+      return;
+    }
     setProducts((prev) => prev.filter((p) => p.id !== id));
     toast({
       title: 'Produto removido',
@@ -2299,7 +2321,7 @@ export default function AdminManicurePage() {
                     <option value="Esmaltes">Esmaltes</option>
                     <option value="Cuidados">Cuidados & Hidratação</option>
                     <option value="Alongamento">Materiais Alongamento</option>
-                    <option value="Acessórios">Acessórios de Unha</option>
+                    <option value="Acessórios de Unha">Acessórios de Unha</option>
                   </Select>
                 </FormControl>
               </SimpleGrid>
@@ -2308,6 +2330,7 @@ export default function AdminManicurePage() {
                 label="Foto do Produto / Esmalte (Upload)"
                 value={newProductImage}
                 onChange={setNewProductImage}
+                onUploadingChange={setIsUploadingProductImage}
                 folder="esmaltes"
                 accentColor="pistachio.400"
                 helperText="Faça upload da foto do esmalte ou produto de cuidados."
@@ -2327,10 +2350,20 @@ export default function AdminManicurePage() {
             </VStack>
           </ModalBody>
           <ModalFooter gap={2} flexDirection={{ base: 'column-reverse', sm: 'row' }}>
-            <Button variant="ghost" size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} onClick={closeProductModal}>
+            <Button variant="ghost" size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} onClick={closeProductModal} isDisabled={isSavingProduct}>
               Cancelar
             </Button>
-            <Button size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} bg="pistachio.500" color="black" _hover={{ bg: 'pistachio.400' }} onClick={handleCreateProduct}>
+            <Button
+              size={{ base: 'sm', sm: 'md' }}
+              w={{ base: '100%', sm: 'auto' }}
+              bg="pistachio.500"
+              color="black"
+              _hover={{ bg: 'pistachio.400' }}
+              onClick={handleCreateProduct}
+              isLoading={isSavingProduct}
+              loadingText="Salvando..."
+              isDisabled={isSavingProduct || isUploadingProductImage}
+            >
               Salvar Produto
             </Button>
           </ModalFooter>

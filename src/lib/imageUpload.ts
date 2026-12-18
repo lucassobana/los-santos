@@ -5,13 +5,14 @@ import { supabase, isSupabaseConfigured } from './supabase';
  */
 export async function compressImage(
   file: File,
-  maxWidth = 1200,
-  maxHeight = 1200,
-  quality = 0.85
+  maxWidth = 800,
+  maxHeight = 800,
+  quality = 0.75
 ): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (event) => {
+      const rawDataUrl = event.target?.result as string;
       const img = new Image();
       img.onload = () => {
         let { width, height } = img;
@@ -32,18 +33,31 @@ export async function compressImage(
 
         const ctx = canvas.getContext('2d');
         if (!ctx) {
-          resolve(event.target?.result as string);
+          resolve(rawDataUrl);
           return;
         }
 
         ctx.drawImage(img, 0, 0, width, height);
-        const dataUrl = canvas.toDataURL('image/jpeg', quality);
+        let dataUrl = canvas.toDataURL('image/jpeg', quality);
+        if (dataUrl.length > 450_000) {
+          dataUrl = canvas.toDataURL('image/jpeg', 0.55);
+        }
         resolve(dataUrl);
       };
-      img.onerror = () => resolve(event.target?.result as string);
-      img.src = event.target?.result as string;
+      img.onerror = () => {
+        if (file.size > 1.5 * 1024 * 1024) {
+          reject(
+            new Error(
+              'Não foi possível processar esta imagem. Tente usar uma foto em formato JPG, PNG ou WEBP.'
+            )
+          );
+          return;
+        }
+        resolve(rawDataUrl);
+      };
+      img.src = rawDataUrl;
     };
-    reader.onerror = reject;
+    reader.onerror = () => reject(new Error('Falha ao ler o arquivo selecionado.'));
     reader.readAsDataURL(file);
   });
 }

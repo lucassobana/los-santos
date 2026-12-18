@@ -62,7 +62,6 @@ import {
 import { FaWhatsapp } from 'react-icons/fa';
 import { generateConfirmationRequestWhatsAppUrl } from '@/lib/whatsapp';
 import {
-  INITIAL_PRODUCTS,
   INITIAL_APPOINTMENTS,
   INITIAL_ORDERS,
   INITIAL_BARBER_SERVICES,
@@ -70,7 +69,7 @@ import {
 import { Product, Appointment, OrderSale, Professional, BarberService, ManicureService, AppointmentStatus } from '@/types';
 import {
   getDbProducts,
-  createDbProduct,
+  createDbProductWithResult,
   toggleDbProductStock,
   deleteDbProduct,
   getDbAppointments,
@@ -98,7 +97,7 @@ export default function AdminPage() {
   // Estados dos Dados
   const [appointments, setAppointments] = useState<Appointment[]>(INITIAL_APPOINTMENTS);
   const [orders, setOrders] = useState<OrderSale[]>(INITIAL_ORDERS);
-  const [products, setProducts] = useState<Product[]>(INITIAL_PRODUCTS);
+  const [products, setProducts] = useState<Product[]>([]);
   const [professionals, setProfessionals] = useState<Professional[]>([]);
   const [services, setServices] = useState<(BarberService | ManicureService)[]>(INITIAL_BARBER_SERVICES);
 
@@ -183,12 +182,12 @@ export default function AdminPage() {
   // Estados para formulário de nova roupa
   const [newProductName, setNewProductName] = useState('');
   const [newProductCategory, setNewProductCategory] = useState('Camisetas');
-  const [newProductPrice, setNewProductPrice] = useState('149.90');
+  const [newProductPrice, setNewProductPrice] = useState('');
   const [newProductDescription, setNewProductDescription] = useState('');
-  const [newProductImage, setNewProductImage] = useState(
-    'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800'
-  );
+  const [newProductImage, setNewProductImage] = useState('');
   const [newProductSizes, setNewProductSizes] = useState('P, M, G, GG');
+  const [isSavingProduct, setIsSavingProduct] = useState(false);
+  const [isUploadingProductImage, setIsUploadingProductImage] = useState(false);
 
   // Estados para formulário de novo profissional
   const [newProfName, setNewProfName] = useState('');
@@ -496,9 +495,20 @@ export default function AdminPage() {
 
   // Toggle de estoque de produto
   const handleToggleStock = async (id: string, currentStock: boolean) => {
-    await toggleDbProductStock(id, !currentStock);
+    const nextStock = !currentStock;
+    const ok = await toggleDbProductStock(id, nextStock);
+    if (!ok) {
+      toast({
+        title: 'Erro ao atualizar estoque',
+        description: 'Não foi possível salvar a alteração no banco de dados.',
+        status: 'error',
+        duration: 3000,
+        isClosable: true,
+      });
+      return;
+    }
     setProducts((prev) =>
-      prev.map((p) => (p.id === id ? { ...p, inStock: !currentStock } : p))
+      prev.map((p) => (p.id === id ? { ...p, inStock: nextStock } : p))
     );
     toast({
       title: 'Estoque atualizado',
@@ -509,7 +519,17 @@ export default function AdminPage() {
 
   // Excluir produto
   const handleDeleteProduct = async (id: string) => {
-    await deleteDbProduct(id);
+    const ok = await deleteDbProduct(id);
+    if (!ok) {
+      toast({
+        title: 'Erro ao excluir peça',
+        description: 'Não foi possível remover a peça do banco de dados.',
+        status: 'error',
+        duration: 3000,
+        isClosable: true,
+      });
+      return;
+    }
     setProducts((prev) => prev.filter((p) => p.id !== id));
     toast({
       title: 'Produto excluído',
@@ -518,13 +538,38 @@ export default function AdminPage() {
     });
   };
 
+  const parsePriceValue = (raw: string): number => {
+    const cleaned = raw.replace(/R\$/gi, '').replace(/\s+/g, '').trim();
+    if (!cleaned) return NaN;
+    if (cleaned.includes('.') && cleaned.includes(',')) {
+      return parseFloat(cleaned.replace(/\./g, '').replace(',', '.'));
+    }
+    return parseFloat(cleaned.replace(',', '.'));
+  };
+
   // Criar nova peça de roupa
   const handleCreateProduct = async () => {
-    if (!newProductName.trim() || !newProductPrice) {
+    if (isSavingProduct || isUploadingProductImage) return;
+
+    const parsedPrice = parsePriceValue(newProductPrice);
+    if (!newProductName.trim() || Number.isNaN(parsedPrice) || parsedPrice < 0) {
       toast({
         title: 'Preencha os campos',
-        description: 'Nome e preço são obrigatórios.',
+        description: 'Informe o nome e um preço válido (ex: 139,90).',
         status: 'warning',
+        duration: 3000,
+        isClosable: true,
+      });
+      return;
+    }
+
+    if (!newProductImage.trim()) {
+      toast({
+        title: 'Adicione uma foto',
+        description: 'Faça upload da foto da peça ou informe uma URL de imagem.',
+        status: 'warning',
+        duration: 3000,
+        isClosable: true,
       });
       return;
     }
@@ -534,21 +579,36 @@ export default function AdminPage() {
       .map((s) => s.trim())
       .filter(Boolean);
 
-    const created = await createDbProduct({
-      name: newProductName,
-      price: parseFloat(newProductPrice.replace(',', '.')) || 0,
-      category: newProductCategory,
-      description: newProductDescription,
-      image: newProductImage,
-      sizes: sizesArray,
-      inStock: true,
-    });
+    try {
+      setIsSavingProduct(true);
+      const { product: created, error } = await createDbProductWithResult({
+        name: newProductName.trim(),
+        price: parsedPrice,
+        category: newProductCategory,
+        description: newProductDescription.trim(),
+        image: newProductImage.trim(),
+        sizes: sizesArray.length > 0 ? sizesArray : ['Único'],
+        inStock: true,
+      });
 
-    if (created) {
+      if (!created) {
+        toast({
+          title: 'Erro ao cadastrar peça',
+          description: error || 'Não foi possível salvar a peça no catálogo. Tente novamente.',
+          status: 'error',
+          duration: 5000,
+          isClosable: true,
+        });
+        return;
+      }
+
       setProducts((prev) => [created, ...prev]);
       closeProductModal();
       setNewProductName('');
+      setNewProductPrice('');
       setNewProductDescription('');
+      setNewProductImage('');
+      setNewProductSizes('P, M, G, GG');
 
       toast({
         title: 'Peça adicionada!',
@@ -556,6 +616,8 @@ export default function AdminPage() {
         status: 'success',
         duration: 3000,
       });
+    } finally {
+      setIsSavingProduct(false);
     }
   };
 
@@ -2110,6 +2172,7 @@ export default function AdminPage() {
                 label="Foto da Peça de Roupa (Upload)"
                 value={newProductImage}
                 onChange={setNewProductImage}
+                onUploadingChange={setIsUploadingProductImage}
                 folder="roupas"
                 accentColor="brand.500"
                 helperText="Faça upload da foto da peça de roupa. A imagem será otimizada automaticamente."
@@ -2129,10 +2192,20 @@ export default function AdminPage() {
             </VStack>
           </ModalBody>
           <ModalFooter gap={2} flexDirection={{ base: 'column-reverse', sm: 'row' }}>
-            <Button variant="ghost" size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} onClick={closeProductModal}>
+            <Button variant="ghost" size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} onClick={closeProductModal} isDisabled={isSavingProduct}>
               Cancelar
             </Button>
-            <Button size={{ base: 'sm', sm: 'md' }} w={{ base: '100%', sm: 'auto' }} bg="brand.500" color="black" _hover={{ bg: 'brand.400' }} onClick={handleCreateProduct}>
+            <Button
+              size={{ base: 'sm', sm: 'md' }}
+              w={{ base: '100%', sm: 'auto' }}
+              bg="brand.500"
+              color="black"
+              _hover={{ bg: 'brand.400' }}
+              onClick={handleCreateProduct}
+              isLoading={isSavingProduct}
+              loadingText="Salvando..."
+              isDisabled={isSavingProduct || isUploadingProductImage}
+            >
               Salvar Peça
             </Button>
           </ModalFooter>

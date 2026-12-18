@@ -18,18 +18,18 @@ import { FiShoppingBag, FiScissors, FiHeart, FiArrowRight } from 'react-icons/fi
 import HubCard from '@/components/HubCard';
 import ProductCard from '@/components/ProductCard';
 import { Product } from '@/types';
-import { INITIAL_PRODUCTS } from '@/lib/mockData';
 import { getDbProducts } from '@/services/db';
 
 export default function HomePage() {
-  const [featuredProducts, setFeaturedProducts] = useState<Product[]>(INITIAL_PRODUCTS.slice(0, 3));
+  const [featuredProducts, setFeaturedProducts] = useState<Product[]>([]);
 
   useEffect(() => {
     async function loadFeatured() {
       try {
         const data = await getDbProducts('roupas');
-        const featured = data.filter((p) => p.featured);
-        setFeaturedProducts(featured.length > 0 ? featured.slice(0, 3) : data.slice(0, 3));
+        const available = data.filter((p) => p.inStock !== false);
+        const featured = available.filter((p) => p.featured);
+        setFeaturedProducts(featured.length > 0 ? featured.slice(0, 3) : available.slice(0, 3));
       } catch (err) {
         console.warn('Erro ao carregar produtos em destaque:', err);
       }
@@ -165,50 +165,52 @@ export default function HomePage() {
         </SimpleGrid>
 
         {/* Seção Destaques da Loja (Prioridade) */}
-        <Box mt={{ base: 12, md: 20 }}>
-          <Flex
-            direction={{ base: 'column', sm: 'row' }}
-            justify="space-between"
-            align={{ base: 'flex-start', sm: 'center' }}
-            mb={{ base: 6, md: 8 }}
-            gap={4}
-          >
-            <Box>
-              <HStack spacing={2}>
-                <Badge colorScheme="yellow" px={2} py={0.5} borderRadius="md" fontSize="2xs">
-                  Mais Pedidos
-                </Badge>
-                <Text fontSize="2xs" color="gray.400" fontWeight="600" textTransform="uppercase">
-                  Destaques da Loja de Roupas
-                </Text>
-              </HStack>
-              <Heading as="h2" size={{ base: 'md', sm: 'lg' }} mt={1}>
-                Tendências do Catálogo
-              </Heading>
-            </Box>
+        {featuredProducts.length > 0 && (
+          <Box mt={{ base: 12, md: 20 }}>
+            <Flex
+              direction={{ base: 'column', sm: 'row' }}
+              justify="space-between"
+              align={{ base: 'flex-start', sm: 'center' }}
+              mb={{ base: 6, md: 8 }}
+              gap={4}
+            >
+              <Box>
+                <HStack spacing={2}>
+                  <Badge colorScheme="yellow" px={2} py={0.5} borderRadius="md" fontSize="2xs">
+                    Mais Pedidos
+                  </Badge>
+                  <Text fontSize="2xs" color="gray.400" fontWeight="600" textTransform="uppercase">
+                    Destaques da Loja de Roupas
+                  </Text>
+                </HStack>
+                <Heading as="h2" size={{ base: 'md', sm: 'lg' }} mt={1}>
+                  Tendências do Catálogo
+                </Heading>
+              </Box>
 
-            <Link href="/loja" style={{ width: 'auto' }}>
-              <Button
-                variant="outline"
-                colorScheme="yellow"
-                color="brand.400"
-                borderColor="brand.400"
-                rightIcon={<FiArrowRight />}
-                _hover={{ bg: 'whiteAlpha.100' }}
-                size="sm"
-                borderRadius="xl"
-              >
-                Ver Catálogo Completo
-              </Button>
-            </Link>
-          </Flex>
+              <Link href="/loja" style={{ width: 'auto' }}>
+                <Button
+                  variant="outline"
+                  colorScheme="yellow"
+                  color="brand.400"
+                  borderColor="brand.400"
+                  rightIcon={<FiArrowRight />}
+                  _hover={{ bg: 'whiteAlpha.100' }}
+                  size="sm"
+                  borderRadius="xl"
+                >
+                  Ver Catálogo Completo
+                </Button>
+              </Link>
+            </Flex>
 
-          <SimpleGrid columns={{ base: 1, sm: 2, lg: 3 }} spacing={{ base: 4, sm: 6 }}>
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </SimpleGrid>
-        </Box>
+            <SimpleGrid columns={{ base: 1, sm: 2, lg: 3 }} spacing={{ base: 4, sm: 6 }}>
+              {featuredProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </SimpleGrid>
+          </Box>
+        )}
       </Container>
     </Box>
   );

@@ -73,6 +73,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           objectFit="cover"
           transition="transform 0.5s ease"
           _hover={{ transform: 'scale(1.06)' }}
+          fallbackSrc="https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=800"
         />
         <Badge
           position="absolute"

@@ -79,6 +79,8 @@ interface DbServiceRow {
   category?: string;
 }
 
+const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 // ==========================================
 // 1. PRODUTOS (LOJA DE ROUPAS & MANICURE) - ls_products
 // ==========================================
@@ -90,6 +92,7 @@ const MANICURE_CATEGORIES = new Set([
   'cuidados',
   'manicure',
   'alongamento',
+  'acessórios de unha',
 ]);
 
 export function isClothingProduct(product: { name?: string; category?: string }): boolean {
@@ -147,9 +150,13 @@ export async function getDbProducts(type?: 'roupas' | 'manicure'): Promise<Produ
       .select('*')
       .order('created_at', { ascending: false });
 
-    if (error || !data || data.length === 0) {
-      if (error) console.warn('Usando produtos locais (fallback):', error.message);
-      return fallback;
+    if (error) {
+      console.error('Erro ao buscar produtos no Supabase:', error.message);
+      return [];
+    }
+
+    if (!data || data.length === 0) {
+      return [];
     }
 
     const allProducts: Product[] = (data as DbProductRow[]).map((item) => ({
@@ -159,50 +166,65 @@ export async function getDbProducts(type?: 'roupas' | 'manicure'): Promise<Produ
       price: Number(item.price),
       category: item.category || 'Geral',
       image: item.image,
-      sizes: item.sizes || ['P', 'M', 'G', 'GG'],
+      sizes: item.sizes && item.sizes.length > 0 ? item.sizes : ['Único'],
       inStock: item.in_stock ?? true,
       featured: item.featured ?? false,
     }));
 
     if (type === 'roupas') {
-      const clothes = allProducts.filter(isClothingProduct);
-      return clothes.length > 0 ? clothes : INITIAL_PRODUCTS;
+      return allProducts.filter(isClothingProduct);
     }
 
     if (type === 'manicure') {
-      const manicureItems = allProducts.filter(isManicureProduct);
-      return manicureItems.length > 0 ? manicureItems : DEFAULT_MANICURE_PRODUCTS;
+      return allProducts.filter(isManicureProduct);
     }
 
     return allProducts;
   } catch (err) {
-    console.warn('Erro ao conectar com Supabase, fallback ativado:', err);
-    return fallback;
+    console.error('Erro ao conectar com Supabase em getDbProducts:', err);
+    return [];
   }
+}
+
+export interface DbProductMutationResult {
+  product: Product | null;
+  error?: string;
 }
 
 export async function createDbProduct(
   product: Omit<Product, 'id'>
 ): Promise<Product | null> {
+  const result = await createDbProductWithResult(product);
+  return result.product;
+}
+
+export async function createDbProductWithResult(
+  product: Omit<Product, 'id'>
+): Promise<DbProductMutationResult> {
   if (!isSupabaseConfigured || !supabase) {
     return {
-      id: `prod-${Date.now()}`,
-      ...product,
+      product: {
+        id: `prod-${Date.now()}`,
+        ...product,
+      },
     };
   }
 
   try {
+    const normalizedSizes =
+      product.sizes && product.sizes.length > 0 ? product.sizes : ['Único'];
+
     const { data, error } = await supabase
       .from('ls_products')
       .insert([
         {
-          name: product.name,
-          description: product.description,
-          price: product.price,
-          category: product.category,
-          sizes: product.sizes,
-          image: product.image,
-          in_stock: product.inStock,
+          name: product.name.trim(),
+          description: product.description?.trim() || '',
+          price: Number.isFinite(product.price) ? product.price : 0,
+          category: product.category || 'Geral',
+          sizes: normalizedSizes,
+          image: product.image || '',
+          in_stock: product.inStock ?? true,
           featured: product.featured ?? false,
         },
       ])
@@ -211,53 +233,71 @@ export async function createDbProduct(
 
     if (error || !data) {
       console.error('Erro ao criar produto no Supabase:', error);
-      return { id: `prod-${Date.now()}`, ...product };
+      return {
+        product: null,
+        error: error?.message || 'Não foi possível salvar o produto no banco de dados.',
+      };
     }
 
     const row = data as DbProductRow;
     return {
-      id: row.id,
-      name: row.name,
-      description: row.description || '',
-      price: Number(row.price),
-      category: row.category || 'Geral',
-      image: row.image,
-      sizes: row.sizes || ['P', 'M', 'G', 'GG'],
-      inStock: row.in_stock ?? true,
-      featured: row.featured ?? false,
+      product: {
+        id: row.id,
+        name: row.name,
+        description: row.description || '',
+        price: Number(row.price),
+        category: row.category || 'Geral',
+        image: row.image,
+        sizes: row.sizes && row.sizes.length > 0 ? row.sizes : ['Único'],
+        inStock: row.in_stock ?? true,
+        featured: row.featured ?? false,
+      },
     };
   } catch (err) {
-    console.error('Falha de conexão com Supabase:', err);
-    return { id: `prod-${Date.now()}`, ...product };
+    const message = err instanceof Error ? err.message : 'Falha de conexão com o banco de dados.';
+    console.error('Falha de conexão com Supabase ao criar produto:', err);
+    return { product: null, error: message };
   }
 }
 
 export async function toggleDbProductStock(
   id: string,
-  currentInStock: boolean
+  nextInStock: boolean
 ): Promise<boolean> {
   if (!isSupabaseConfigured || !supabase) return true;
+  if (!UUID_REGEX.test(id)) return false;
 
   try {
     const { error } = await supabase
       .from('ls_products')
-      .update({ in_stock: !currentInStock, updated_at: new Date().toISOString() })
+      .update({ in_stock: nextInStock, updated_at: new Date().toISOString() })
       .eq('id', id);
 
-    return !error;
-  } catch {
+    if (error) {
+      console.error('Erro ao atualizar estoque do produto no Supabase:', error);
+      return false;
+    }
     return true;
+  } catch (err) {
+    console.error('Exceção ao atualizar estoque do produto:', err);
+    return false;
   }
 }
 
 export async function deleteDbProduct(id: string): Promise<boolean> {
   if (!isSupabaseConfigured || !supabase) return true;
+  if (!UUID_REGEX.test(id)) return false;
 
   try {
     const { error } = await supabase.from('ls_products').delete().eq('id', id);
-    return !error;
-  } catch {
+    if (error) {
+      console.error('Erro ao excluir produto no Supabase:', error);
+      return false;
+    }
     return true;
+  } catch (err) {
+    console.error('Exceção ao excluir produto no Supabase:', err);
+    return false;
   }
 }
 
@@ -298,8 +338,6 @@ export async function getDbAppointments(): Promise<Appointment[]> {
     return INITIAL_APPOINTMENTS;
   }
 }
-
-const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function getDbAppointmentById(id: string): Promise<Appointment | null> {
   const isUuid = UUID_REGEX.test(id);

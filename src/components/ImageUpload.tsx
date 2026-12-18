@@ -21,6 +21,7 @@ import { uploadImageFile } from '@/lib/imageUpload';
 interface ImageUploadProps {
   value: string;
   onChange: (value: string) => void;
+  onUploadingChange?: (uploading: boolean) => void;
   label?: string;
   folder?: string;
   accentColor?: string;
@@ -30,6 +31,7 @@ interface ImageUploadProps {
 export default function ImageUpload({
   value,
   onChange,
+  onUploadingChange,
   label = 'Imagem',
   folder = 'produtos',
   accentColor = 'brand.500',
@@ -57,6 +59,7 @@ export default function ImageUpload({
 
     try {
       setIsUploading(true);
+      onUploadingChange?.(true);
       const url = await uploadImageFile(file, folder);
       onChange(url);
       toast({
@@ -68,14 +71,18 @@ export default function ImageUpload({
       });
     } catch (err) {
       console.error('Erro ao processar imagem:', err);
+      const message =
+        err instanceof Error ? err.message : 'Não foi possível processar o arquivo.';
       toast({
         title: 'Erro ao carregar imagem',
-        description: 'Não foi possível processar o arquivo.',
+        description: message,
         status: 'error',
-        duration: 3000,
+        duration: 4000,
+        isClosable: true,
       });
     } finally {
       setIsUploading(false);
+      onUploadingChange?.(false);
       if (fileInputRef.current) {
         fileInputRef.current.value = '';
       }
